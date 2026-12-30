@@ -1,0 +1,4772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RouteBloom — Travel Timeline Studio by Sonu Nigam Gupta</title>
+  <meta name="author" content="Sonu Nigam Gupta" />
+  <meta name="copyright" content="Copyright © 2026 Sonu Nigam Gupta. All rights reserved." />
+  <meta name="description" content="RouteBloom by Sonu Nigam Gupta — Turn your Google Maps Timeline into a 28-second 1080×1920 travel video with local file parsing, privacy masking, and optional map tiles." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Google Fonts: Inter (HUD) & Playfair Display (Serif city title matching reference) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       RouteBloom Phase 2.4 — Premium Travel-Tech Studio Design System
+       Self-contained CSS (zero external stylesheet dependencies)
+       Modern dark editorial studio with warm amber-gold & rose accents
+       ===================================================================== */
+    :root {
+      --bg-canvas: #0b0d12;
+      --bg-elevated: #12161f;
+      --bg-surface: #171c27;
+      --bg-surface-hover: #1e2433;
+      --bg-inset: rgba(9, 11, 16, 0.56);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-default: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #f4f6fa;
+      --text-secondary: #a7b0c0;
+      --text-muted: #768096;
+      --accent-gold: #f2b84b;
+      --accent-rose: #e86f8a;
+      --accent-gradient: linear-gradient(135deg, #f2b84b 0%, #e86f8a 100%);
+      --accent-soft: rgba(242, 184, 75, 0.14);
+      --accent-rose-soft: rgba(232, 111, 138, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.12);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.12);
+      --danger: #fb7185;
+      --radius-sm: 0.625rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.125rem;
+      --radius-xl: 1.375rem;
+      --shadow-card: 0 18px 42px -20px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      --shadow-stage: 0 34px 80px -24px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      color-scheme: dark;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 68% 48% at 72% 18%, rgba(242, 184, 75, 0.09) 0%, transparent 62%),
+        radial-gradient(ellipse 56% 42% at 16% 12%, rgba(232, 111, 138, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(40, 54, 88, 0.24) 0%, transparent 65%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.48;
+      overflow-x: clip;
+    }
+    ::selection { background: rgba(242, 184, 75, 0.32); color: #ffffff; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font-family: inherit; }
+    button { border: 0; background: transparent; color: inherit; cursor: pointer; }
+    button:disabled, input:disabled, select:disabled { opacity: 0.44; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .shrink-0 { flex-shrink: 0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =====================================================================
+       Header — Sleek Sticky Studio Navigation Bar
+       ===================================================================== */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 18, 0.80);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .studio-header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.82rem;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px -8px rgba(242, 184, 75, 0.55);
+      color: #12100d;
+    }
+    .brand-mark svg { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+    .brand-copy { min-width: 0; }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .brand-chip {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.52rem;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(242, 184, 75, 0.28);
+    }
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+    .header-meta-pill {
+      display: none;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      letter-spacing: 0.01em;
+    }
+    .header-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+    }
+
+    /* =====================================================================
+       Main Workspace — Split Studio Layout (Inspector Left, Hero Stage Right)
+       ===================================================================== */
+    .studio-workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .inspector-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      min-width: 0;
+    }
+
+    /* Cards & Section Hierarchy */
+    .glass-card {
+      background: linear-gradient(180deg, rgba(22, 27, 38, 0.90) 0%, rgba(16, 20, 29, 0.92) 100%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      transition: border-color 180ms ease;
+    }
+    .glass-card:hover {
+      border-color: var(--border-default);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 0.4rem;
+      border-radius: 7px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: rgba(242, 184, 75, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(242, 184, 75, 0.28);
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+    .card-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .meta-badge.is-accent {
+      background: var(--accent-soft);
+      color: var(--accent-gold);
+      border-color: rgba(242, 184, 75, 0.28);
+    }
+
+    /* Inset Sub-panels */
+    .sub-panel {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.68rem;
+    }
+    .sub-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .sub-panel-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .sub-panel-desc {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* =====================================================================
+       Buttons, Inputs, Selects & Sliders — Cohesive Design Tokens
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      padding: 0.62rem 1rem;
+      line-height: 1.2;
+      transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+      white-space: nowrap;
+    }
+    .btn:not(:disabled):active { transform: scale(0.985); }
+    .btn-pill { border-radius: 9999px; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #14100b;
+      font-weight: 800;
+      box-shadow: 0 10px 26px -10px rgba(242, 184, 75, 0.55);
+    }
+    .btn-primary:not(:disabled):hover {
+      filter: brightness(1.07);
+      box-shadow: 0 14px 30px -10px rgba(242, 184, 75, 0.65);
+    }
+    .btn-primary-lg {
+      padding: 0.92rem 1.25rem;
+      font-size: 0.86rem;
+      border-radius: 0.95rem;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.065);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+    .btn-secondary:not(:disabled):hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-ghost:not(:disabled):hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border-color: var(--border-default);
+    }
+
+    .btn-sample {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+      padding: 0.52rem 0.95rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .btn-sample:not(:disabled):hover {
+      background: rgba(242, 184, 75, 0.14);
+      border-color: rgba(242, 184, 75, 0.42);
+      color: var(--accent-gold);
+    }
+
+    .btn-danger-soft {
+      background: rgba(251, 113, 133, 0.09);
+      color: #fda4af;
+      border: 1px solid rgba(251, 113, 133, 0.24);
+    }
+    .btn-danger-soft:not(:disabled):hover {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+
+    .btn-sm { padding: 0.48rem 0.82rem; font-size: 0.72rem; }
+
+    .year-control {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .year-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .studio-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: rgba(255, 255, 255, 0.06);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%23a7b0c0' stroke-width='2.6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      padding: 0.34rem 1.85rem 0.34rem 0.72rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .studio-select:hover { border-color: rgba(242, 184, 75, 0.45); background-color: rgba(255, 255, 255, 0.09); }
+    .studio-select option { background: #141821; color: var(--text-primary); }
+
+    .studio-input {
+      flex: 1 1 0%;
+      min-width: 0;
+      padding: 0.56rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-size: 0.75rem;
+      outline: none;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .studio-input::placeholder { color: var(--text-muted); }
+    .studio-input:focus {
+      border-color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 0 3px rgba(242, 184, 75, 0.16);
+    }
+
+    /* Custom Styled Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--accent-gold);
+      border: 2.5px solid #12161f;
+      box-shadow: 0 2px 10px rgba(242, 184, 75, 0.55);
+      transition: transform 120ms ease;
+    }
+    input[type="range"]:not(:disabled)::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--accent-gold);
+      border: 2.5px solid #12161f;
+      box-shadow: 0 2px 10px rgba(242, 184, 75, 0.55);
+    }
+
+    /* Step 1: Drop Zone & Stats */
+    .drop-zone {
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 1.35rem 1rem;
+      text-align: center;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+    }
+    .drop-zone:hover {
+      border-color: rgba(242, 184, 75, 0.5);
+      background: rgba(242, 184, 75, 0.04);
+    }
+    /* Maps JS drag-over class toggles cleanly to dark-studio styling */
+    .border-pink-500 { border-color: var(--accent-gold) !important; }
+    .bg-pink-200\/50 { background-color: rgba(242, 184, 75, 0.09) !important; }
+
+    .upload-icon-box {
+      margin: 0 auto 0.65rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(242, 184, 75, 0.12);
+      border: 1px solid rgba(242, 184, 75, 0.24);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .upload-icon-box svg { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+    .drop-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .drop-title span { color: var(--accent-gold); }
+    .drop-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin: 0.2rem 0 0.85rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .stat-tile {
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      padding: 0.62rem 0.45rem;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .stat-value {
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      margin-top: 0.18rem;
+    }
+    .stat-value.is-gold { color: var(--accent-gold); }
+    .stat-value.is-rose { color: var(--accent-rose); }
+
+    /* Step 2: Privacy Value Pill, City Chips & Custom City Input */
+    .value-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 0.18rem 0.58rem;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(242, 184, 75, 0.26);
+    }
+    .city-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      max-height: 7.5rem;
+      overflow-y: auto;
+      padding-top: 0.1rem;
+    }
+    .custom-city-row {
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .input-action-row { display: flex; gap: 0.45rem; }
+    .helper-msg {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      min-height: 1rem;
+      padding: 0 0.2rem;
+    }
+
+    /* Compatibility classes applied dynamically by existing JS (updateCityUI & customCityMsg) */
+    .inline-flex { display: inline-flex; }
+    .items-center { align-items: center; }
+    .gap-1 { gap: 0.25rem; }
+    .ml-0\.5 { margin-left: 0.18rem; }
+    .px-1 { padding-left: 0.2rem; padding-right: 0.2rem; }
+    .px-2\.5 { padding-left: 0.62rem; padding-right: 0.62rem; }
+    .py-1 { padding-top: 0.26rem; padding-bottom: 0.26rem; }
+    .rounded-full { border-radius: 9999px; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .leading-none { line-height: 1; }
+    .shadow-sm, .shadow-xs { box-shadow: none; }
+    .min-h-\[1rem\] { min-height: 1rem; }
+    .bg-white { background-color: rgba(255, 255, 255, 0.065); }
+    .bg-pink-500 { background-color: rgba(242, 184, 75, 0.20); border: 1px solid rgba(242, 184, 75, 0.45); }
+    .border-pink-200 { border: 1px solid rgba(255, 255, 255, 0.12); }
+    .text-white { color: #fef3c7; }
+    .text-rose-900 { color: var(--text-primary); }
+    .text-rose-800\/60 { color: var(--text-muted); }
+    .text-rose-400 { color: var(--text-muted); }
+    .hover\:text-rose-700:hover { color: #fda4af; }
+    .text-pink-100 { color: #fde68a; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .text-emerald-700 { color: var(--success); }
+    .text-amber-700 { color: var(--warning); }
+    .text-rose-700, .text-rose-600 { color: var(--danger); }
+
+    /* =====================================================================
+       Step 3: Choose Your Video Style — 5 Cinematic Template Cards
+       ===================================================================== */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .template-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.032);
+      border: 1.5px solid var(--border-subtle);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .template-card:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.055);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.85);
+    }
+    .template-card:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+    .template-card.is-selected {
+      background: linear-gradient(180deg, rgba(242, 184, 75, 0.11) 0%, rgba(232, 111, 138, 0.07) 100%);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px rgba(242, 184, 75, 0.35), 0 14px 28px -14px rgba(242, 184, 75, 0.32);
+    }
+    .template-card:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .template-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: block;
+      border-radius: 0.72rem;
+      background: #0d1016;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .template-card-body {
+      padding: 0.55rem 0.2rem 0.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      flex: 1;
+    }
+    .template-card-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .template-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.56rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.12rem 0.42rem;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(242, 184, 75, 0.32);
+    }
+    .template-card-desc {
+      font-size: 0.67rem;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+    .template-card-footer {
+      margin-top: 0.42rem;
+      display: flex;
+      align-items: center;
+    }
+    .template-card-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.34rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 150ms ease;
+    }
+    .template-card.is-selected .template-card-pill {
+      background: var(--accent-gradient);
+      color: #14100b;
+      border-color: transparent;
+      font-weight: 800;
+    }
+    @media (min-width: 481px) {
+      .template-card.is-wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0.85rem;
+      }
+      .template-card.is-wide .template-thumb {
+        width: 45%;
+        flex-shrink: 0;
+        aspect-ratio: 16 / 10;
+      }
+      .template-card.is-wide .template-card-body {
+        justify-content: center;
+        padding: 0.25rem 0.25rem 0.25rem 0;
+      }
+    }
+    .template-lock-hint {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--warning);
+      background: var(--warning-soft);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: var(--radius-md);
+      padding: 0.52rem 0.75rem;
+    }
+    .attribution-note {
+      font-size: 0.69rem;
+      line-height: 1.48;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.8rem;
+    }
+    .attribution-note strong { color: var(--text-secondary); font-weight: 700; }
+    .attribution-note a { color: var(--accent-gold); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(242, 184, 75, 0.35); }
+    .attribution-note a:hover { border-bottom-color: var(--accent-gold); }
+
+    /* =====================================================================
+       Step 4: Export Actions, Progress Bar & Download Ready Box
+       ===================================================================== */
+    .export-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+    .transport-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .progress-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+    }
+    .progress-status { color: var(--text-secondary); font-weight: 500; }
+    .progress-pct { color: var(--accent-gold); font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 9999px;
+      background: var(--accent-gradient);
+      transition: width 160ms ease;
+    }
+
+    .download-box {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.08) 0%, rgba(16, 20, 29, 0.96) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+    .download-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .download-ready-label { font-size: 0.78rem; font-weight: 800; color: var(--success); }
+    .format-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.58rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+    .download-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .download-video-wrap {
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .download-hint { font-size: 0.69rem; color: var(--text-muted); line-height: 1.42; }
+    .rendered-video {
+      width: 100%;
+      max-height: 16rem;
+      border-radius: var(--radius-md);
+      background: #000000;
+      border: 1px solid var(--border-default);
+      display: block;
+    }
+
+    /* =====================================================================
+       Hero Preview Stage (Centerpiece 9:16 Cinema Bezel)
+       ===================================================================== */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.95rem;
+      min-width: 0;
+    }
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.36rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+    }
+    .stage-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(242, 184, 75, 0.8);
+    }
+    .stage-sep { color: var(--text-muted); }
+
+    .stage-bezel-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .stage-bezel-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 8% 18%;
+      background: radial-gradient(circle, rgba(242, 184, 75, 0.16) 0%, rgba(232, 111, 138, 0.09) 42%, transparent 72%);
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .stage-bezel {
+      position: relative;
+      z-index: 1;
+      padding: 10px;
+      border-radius: 2rem;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.07) 100%);
+      box-shadow: var(--shadow-stage);
+      max-width: 100%;
+    }
+    .canvas-shell {
+      aspect-ratio: 9 / 16;
+      height: min(68vh, 690px);
+      width: auto;
+      max-width: calc(100vw - 4.2rem);
+      display: block;
+      border-radius: 1.45rem;
+      background: #0c0e13;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Integrated Precision Scrubber Deck */
+    .scrubber-deck {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      align-items: center;
+      gap: 0.78rem;
+      padding: 0.68rem 1rem;
+      border-radius: 9999px;
+      background: rgba(18, 22, 31, 0.88);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.85);
+    }
+    .scrubber-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-gold);
+      width: 2.8rem;
+      flex-shrink: 0;
+    }
+    .scrubber-time.is-end {
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* =====================================================================
+       Footer — Minimal Editorial Attribution
+       ===================================================================== */
+    .studio-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 2.25rem;
+    }
+    .studio-footer-inner {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .studio-footer strong { color: var(--text-primary); font-weight: 700; }
+    .studio-footer a { color: var(--accent-gold); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(242, 184, 75, 0.35); }
+    .studio-footer a:hover { border-bottom-color: var(--accent-gold); }
+
+    /* =====================================================================
+       Responsive Breakpoints (Mobile -> Tablet -> Laptop -> Desktop)
+       ===================================================================== */
+    @media (min-width: 560px) {
+      .download-btn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studio-footer-inner { flex-direction: row; text-align: left; }
+    }
+    @media (min-width: 768px) {
+      .header-meta-pill { display: inline-flex; }
+      .studio-header-inner { padding: 0.82rem 1.5rem; }
+      .studio-workspace { padding: 1.65rem 1.5rem 2.5rem; }
+      .glass-card { padding: 1.35rem; }
+      .canvas-shell { height: min(70vh, 720px); }
+    }
+    @media (min-width: 1024px) {
+      .studio-workspace {
+        grid-template-columns: minmax(420px, 475px) minmax(0, 1fr);
+        gap: 2.25rem;
+        padding: 1.75rem 2rem 2.75rem;
+      }
+      .stage-col {
+        position: sticky;
+        top: 5.2rem;
+        padding-top: 0.25rem;
+      }
+      .canvas-shell { height: calc(100vh - 12.2rem); min-height: 460px; max-height: 780px; }
+    }
+    @media (min-width: 1280px) {
+      .studio-workspace {
+        grid-template-columns: 495px minmax(0, 1fr);
+        gap: 3rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .studio-header-inner { padding: 0.7rem 0.9rem; gap: 0.65rem; }
+      .brand-subtitle { font-size: 0.66rem; }
+      .btn-sample { padding: 0.45rem 0.72rem; font-size: 0.7rem; }
+      .studio-workspace { padding: 1rem 0.9rem 1.75rem; gap: 1.15rem; }
+      .glass-card { padding: 1rem; border-radius: 1.15rem; }
+      .template-grid { grid-template-columns: 1fr; }
+      .canvas-shell { height: auto; width: min(100%, 305px); max-width: calc(100vw - 3rem); }
+      .stage-bezel { padding: 8px; border-radius: 1.7rem; }
+      .input-action-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title">RouteBloom</h1>
+            <span class="brand-chip">Studio</span>
+          </div>
+          <p class="brand-subtitle">by Sonu Nigam Gupta • Travel Timeline Studio</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="header-meta-pill" aria-hidden="true">
+          <span class="header-meta-dot"></span>
+          Local File Processing • 9:16 HD
+        </span>
+        <button id="sampleBtn" type="button" class="btn btn-sample">
+          ✨ Load Sample Trip
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="studio-workspace">
+
+    <!-- Left Column: Organized Controls & Pipeline -->
+    <section class="inspector-col" aria-label="Video Studio Controls">
+
+      <!-- Step 1: Upload Timeline ZIP / JSON -->
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge">01</span>
+            <h2 class="card-title">Import Timeline Data</h2>
+          </div>
+          <div class="year-control">
+            <label for="yearSelect" class="year-label">Year</label>
+            <select id="yearSelect" class="studio-select">
+              <option value="ALL">All Years</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="dropZone" class="drop-zone">
+          <!-- No restrictive accept filter so Android/iOS always allow selecting .zip and .json -->
+          <input id="fileInput" type="file" class="hidden" />
+          <div class="upload-icon-box" aria-hidden="true">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12" />
+            </svg>
+          </div>
+          <p class="drop-title">Drop <span>timeline (1).zip</span> or <span>Timeline.json</span></p>
+          <p class="drop-desc">Parsed privately on your device — never uploaded</p>
+          <button id="browseBtn" type="button" class="btn btn-primary btn-pill">
+            Choose ZIP or JSON File
+          </button>
+        </div>
+
+        <!-- Parsed Stats Bar -->
+        <div id="statsGrid" class="hidden stats-grid">
+          <div class="stat-tile">
+            <div class="stat-label">Points</div>
+            <div id="statPoints" class="stat-value">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Distance</div>
+            <div id="statKm" class="stat-value is-gold">0 km</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Cities</div>
+            <div id="statCities" class="stat-value is-rose">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Privacy & City Controls -->
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge">02</span>
+            <h2 class="card-title">Privacy &amp; Route Cities</h2>
+          </div>
+          <span class="meta-badge">Shield Active</span>
+        </div>
+
+        <!-- Sub-panel A: Hide Home & Work Radius -->
+        <div class="sub-panel">
+          <div class="sub-panel-header">
+            <span class="sub-panel-title">Home &amp; Work Privacy Shield</span>
+            <span id="privacyVal" class="value-pill">2.0 km</span>
+          </div>
+          <input id="privacySlider" type="range" min="0.5" max="5" step="0.5" value="2.0" aria-label="Home and Work privacy radius in kilometers" />
+          <p class="sub-panel-desc">Automatically masks your top 2 most frequent locations inside this radius.</p>
+        </div>
+
+        <!-- Sub-panel B: Detected Cities & Custom City Entry -->
+        <div class="sub-panel">
+          <div class="sub-panel-header">
+            <div style="min-width:0;">
+              <p class="sub-panel-title">Visited &amp; Crossed Cities</p>
+              <p id="cityStatusText" class="sub-panel-desc">Upload a file or load sample trip to detect cities</p>
+            </div>
+            <button id="enrichCitiesBtn" type="button" disabled class="btn btn-secondary btn-pill btn-sm shrink-0">
+              Deep Scan More
+            </button>
+          </div>
+
+          <div id="cityChips" class="city-chips-wrap"></div>
+
+          <!-- Custom Add City (Route-Validated) -->
+          <div class="custom-city-row">
+            <div class="input-action-row">
+              <input
+                id="customCityInput"
+                type="text"
+                disabled
+                placeholder="Add a missing city on your route..."
+                class="studio-input"
+              />
+              <button
+                id="addCustomCityBtn"
+                type="button"
+                disabled
+                class="btn btn-primary btn-pill btn-sm shrink-0"
+              >
+                + Add City
+              </button>
+            </div>
+            <p id="customCityMsg" class="helper-msg">Only cities located along your travelled route (within 30 km) can be added.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Choose Your Video Style (All 5 Templates) -->
+      <div id="templateSection" class="glass-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge">03</span>
+            <h2 class="card-title">Choose Your Video Style</h2>
+          </div>
+          <span id="activeTemplateBadge" class="meta-badge is-accent">Cinematic Explorer</span>
+        </div>
+
+        <p class="card-subtitle">Select a visual style for both live preview and your exported 1080×1920 video. Switching keeps your timeline data and year intact.</p>
+
+        <div id="templateLockHint" class="hidden template-lock-hint">
+          🔒 Template switching is locked while recording so your video keeps one consistent style from start to finish.
+        </div>
+
+        <div id="templateGrid" class="template-grid" role="radiogroup" aria-label="Choose Your Video Style"></div>
+
+        <div class="attribution-note">
+          <strong>Map &amp; Privacy Notice:</strong> Your Timeline ZIP/JSON is parsed locally in your browser and never stored or uploaded in full. Satellite map tiles load from <a href="https://s2maps.eu" target="_blank" rel="noopener noreferrer">EOX Sentinel-2 cloudless 2020</a> (CC BY-NC-SA 4.0 — free for non-commercial use; attribution preserved in exported videos) using only map tile coordinates for the camera view. External fonts/libraries load from Google Fonts and cdnjs. Optional city lookups send <strong>approximate (~1.1 km rounded) coordinates</strong> or typed city names to BigDataCloud, Photon, Open-Meteo, or Nominatim only when you click <em>Deep Scan More</em> or <em>+ Add City</em>.
+        </div>
+      </div>
+
+      <!-- Step 4: Playback, Render & Export -->
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="step-badge">04</span>
+            <h2 class="card-title">Preview &amp; Export Video</h2>
+          </div>
+          <span class="meta-badge tabular">28s • 1080×1920</span>
+        </div>
+
+        <!-- Organized Action Buttons -->
+        <div class="export-actions">
+          <button id="recordBtn" type="button" disabled class="btn btn-primary btn-primary-lg btn-block">
+            🎬 Record 1080×1920 Video &amp; Build ZIP
+          </button>
+
+          <div class="transport-grid">
+            <button id="previewBtn" type="button" disabled class="btn btn-secondary">
+              ▶ Preview 28s
+            </button>
+            <button id="stopBtn" type="button" disabled class="btn btn-danger-soft">
+              ■ Stop
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar & Status -->
+        <div class="progress-card">
+          <div class="progress-meta">
+            <span id="statusText" class="progress-status truncate">Ready — select your Timeline ZIP or JSON</span>
+            <span id="progressPct" class="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Ready Download Panel (Multi-method Save + Native Video Fallback) -->
+        <div id="downloadBox" class="hidden download-box">
+          <div class="download-header">
+            <span class="download-ready-label">✓ Video Ready to Save</span>
+            <span id="formatBadge" class="format-badge"></span>
+          </div>
+
+          <div class="download-btn-grid">
+            <button id="downloadZipBtn" type="button" class="btn btn-primary">
+              ⬇ Download ZIP
+            </button>
+            <button id="downloadVidBtn" type="button" class="btn btn-secondary">
+              ⬇ Download Video Only
+            </button>
+          </div>
+
+          <div class="download-btn-grid">
+            <button id="shareBtn" type="button" class="hidden btn btn-ghost">
+              Share / Save to Phone
+            </button>
+            <button id="openTabBtn" type="button" class="btn btn-ghost">
+              ↗ Open Video in New Tab
+            </button>
+          </div>
+
+          <div class="download-video-wrap">
+            <p id="downloadHint" class="download-hint">
+              Tip: If this preview frame blocks direct downloads, open this file in your browser or tap <b>⋮ → Download</b> on the player below.
+            </p>
+            <video id="renderedVideo" controls playsinline class="rendered-video"></video>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Hero Live 9:16 Vertical Preview Canvas -->
+    <section class="stage-col" aria-label="Live Video Preview Stage">
+      <div class="stage-topbar">
+        <span class="stage-live-dot" aria-hidden="true"></span>
+        <span>Live Preview</span>
+        <span class="stage-sep">•</span>
+        <span class="tabular">1080×1920</span>
+        <span class="stage-sep">•</span>
+        <span class="tabular">30 FPS</span>
+      </div>
+
+      <div class="stage-bezel-wrap">
+        <div class="stage-bezel">
+          <canvas id="stage" width="1080" height="1920" class="canvas-shell"></canvas>
+        </div>
+      </div>
+
+      <!-- Integrated Precision Scrubber -->
+      <div class="scrubber-deck">
+        <span id="timeLabel" class="scrubber-time">0.0s</span>
+        <input id="frameScrubber" type="range" min="0" max="839" value="0" disabled aria-label="Scrub video timeline frame" />
+        <span class="scrubber-time is-end">28.0s</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ownership & Copyright Footer -->
+  <footer class="studio-footer">
+    <div class="studio-footer-inner">
+      <p>
+        <strong>RouteBloom</strong> — Travel Timeline Studio
+      </p>
+      <p>
+        © 2026 <strong>Sonu Nigam Gupta</strong>. All rights reserved. • Imagery: <a href="https://s2maps.eu" target="_blank" rel="noopener noreferrer">Sentinel-2 cloudless 2020</a> (EOX, CC BY-NC-SA 4.0)
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & VISUAL DESIGN TOKENS
+    // =========================================================================
+    const WIDTH = 1080;
+    const HEIGHT = 1920;
+    const FPS = 30;
+    const DURATION_SEC = 28;
+    const TOTAL_FRAMES = FPS * DURATION_SEC; // 840 frames
+    const ZOOM_OUT_SEC = 3.0;
+    const ANIM_FRAMES = Math.round((DURATION_SEC - ZOOM_OUT_SEC) * FPS); // 750 frames
+
+    // Free EOX Sentinel-2 Cloudless satellite tiles (same imagery as reference video)
+    const TILE_URL = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg";
+
+    const MONTH_SHORT = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    const MONTH_FULL = [
+      "JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE",
+      "JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"
+    ];
+    const MONTH_COLORS = [
+      "#F28B82", "#FBA949", "#F9D457", "#AEE85F",
+      "#4DD0A4", "#4FC3F7", "#64A1F4", "#7986CB",
+      "#A278D6", "#CE72D1", "#EC6CA5", "#F48FB1"
+    ];
+
+    // =========================================================================
+    // BUILT-IN INSTANT OFFLINE GAZETTEER (INDIA + MAJOR GLOBAL CITIES)
+    // Detects cities both visited AND crossed along the route instantaneously
+    // =========================================================================
+    const CITY_GAZETTEER = [
+      // Delhi NCR & UP
+      [28.6139, 77.2090, "Delhi"], [28.5355, 77.3910, "Noida"], [28.4595, 77.0266, "Gurugram"],
+      [28.4089, 77.3178, "Faridabad"], [28.6692, 77.4538, "Ghaziabad"], [28.4744, 77.5040, "Greater Noida"],
+      [28.7306, 77.7759, "Hapur"], [28.9845, 77.7064, "Meerut"], [27.5806, 77.7006, "Vrindavan"],
+      [27.4924, 77.6737, "Mathura"], [27.1767, 78.0081, "Agra"], [27.8974, 78.0880, "Aligarh"],
+      [27.5955, 78.0510, "Hathras"], [27.1591, 78.3958, "Firozabad"], [26.7855, 79.0215, "Etawah"],
+      [28.8386, 78.7733, "Moradabad"], [28.3670, 79.4304, "Bareilly"], [27.8837, 79.9122, "Shahjahanpur"],
+      [27.5706, 80.6820, "Sitapur"], [26.8467, 80.9462, "Lucknow"], [26.4499, 80.3319, "Kanpur"],
+      [26.5407, 80.4878, "Unnao"], [26.9239, 81.1912, "Barabanki"], [26.7922, 82.1998, "Ayodhya"],
+      [26.7732, 82.1442, "Faizabad"], [26.8140, 82.7630, "Basti"], [27.1340, 81.9619, "Gonda"],
+      [26.7606, 83.3732, "Gorakhpur"], [26.5024, 83.7791, "Deoria"], [26.7405, 83.8889, "Kushinagar"],
+      [25.4358, 81.8463, "Prayagraj"], [25.3176, 82.9739, "Varanasi"], [25.1460, 82.5690, "Mirzapur"],
+      [25.7464, 82.6837, "Jaunpur"], [26.0739, 83.1859, "Azamgarh"], [25.9417, 83.5611, "Mau"],
+      [25.7604, 84.1471, "Ballia"], [25.5878, 83.5783, "Ghazipur"], [26.2648, 82.0727, "Sultanpur"],
+      [26.2345, 81.2409, "Raebareli"], [25.9304, 80.8139, "Fatehpur"], [25.4484, 78.5685, "Jhansi"],
+      [29.9680, 77.5552, "Saharanpur"], [29.4727, 77.7085, "Muzaffarnagar"], [28.4070, 77.8498, "Bulandshahr"],
+      [28.8074, 79.0250, "Rampur"], [28.0404, 79.1265, "Budaun"], [27.3965, 80.1250, "Hardoi"],
+      [27.0499, 79.9182, "Kannauj"], [27.3906, 79.5812, "Farrukhabad"], [27.2294, 79.0255, "Mainpuri"],
+      [27.5588, 78.6659, "Etah"], [27.9390, 80.7787, "Lakhimpur"], [27.5743, 81.5943, "Bahraich"],
+      [28.6279, 79.8044, "Pilibhit"],
+      // Bihar & Jharkhand
+      [25.5941, 85.1376, "Patna"], [25.6858, 85.2146, "Hajipur"], [26.1209, 85.3647, "Muzaffarpur"],
+      [26.1542, 85.8918, "Darbhanga"], [25.8629, 85.7810, "Samastipur"], [26.3537, 86.0717, "Madhubani"],
+      [26.5887, 85.5013, "Sitamarhi"], [26.2663, 86.2797, "Jhanjharpur"], [26.3119, 86.5892, "Nirmali"],
+      [26.1228, 86.5955, "Supaul"], [25.8777, 86.5958, "Saharsa"], [26.1489, 87.4561, "Araria"],
+      [25.7771, 87.4753, "Purnia"], [26.0917, 87.9383, "Kishanganj"], [25.5541, 87.5591, "Katihar"],
+      [25.7811, 84.7543, "Chhapra"], [26.2243, 84.3600, "Siwan"], [26.4673, 84.4426, "Gopalganj"],
+      [26.6438, 84.9040, "Motihari"], [26.8028, 84.5170, "Bettiah"], [25.5560, 84.6603, "Arrah"],
+      [25.5647, 83.9777, "Buxar"], [24.9535, 84.0114, "Sasaram"], [24.7914, 85.0002, "Gaya"],
+      [25.2048, 85.5177, "Bihar Sharif"], [25.4182, 86.1272, "Begusarai"], [25.5044, 86.4701, "Khagaria"],
+      [25.3708, 86.4734, "Munger"], [25.2425, 86.9842, "Bhagalpur"], [24.8870, 85.5435, "Nawada"],
+      [23.3441, 85.3096, "Ranchi"], [22.8046, 86.2029, "Jamshedpur"], [23.7957, 86.4304, "Dhanbad"],
+      [23.6693, 86.1511, "Bokaro"], [24.4852, 86.6948, "Deoghar"], [23.9925, 85.3637, "Hazaribagh"],
+      // Rajasthan, Haryana, Punjab, Uttarakhand, HP, J&K
+      [26.9124, 75.7873, "Jaipur"], [27.2152, 77.5030, "Bharatpur"], [27.5530, 76.6346, "Alwar"],
+      [26.4499, 74.6399, "Ajmer"], [26.4897, 74.5511, "Pushkar"], [26.2389, 73.0243, "Jodhpur"],
+      [24.5854, 73.7125, "Udaipur"], [25.2138, 75.8648, "Kota"], [28.0229, 73.3119, "Bikaner"],
+      [26.9157, 70.9083, "Jaisalmer"], [27.6094, 75.1398, "Sikar"], [25.3407, 74.6313, "Bhilwara"],
+      [28.1920, 76.6191, "Rewari"], [28.8955, 76.6066, "Rohtak"], [29.3909, 76.9635, "Panipat"],
+      [29.6857, 76.9905, "Karnal"], [29.9695, 76.8783, "Kurukshetra"], [30.3782, 76.7767, "Ambala"],
+      [28.9931, 77.0151, "Sonipat"], [28.1487, 77.3320, "Palwal"], [29.1492, 75.7217, "Hisar"],
+      [30.7333, 76.7794, "Chandigarh"], [30.9010, 75.8573, "Ludhiana"], [31.3260, 75.5762, "Jalandhar"],
+      [31.6340, 74.8723, "Amritsar"], [30.3398, 76.3869, "Patiala"], [30.2110, 74.9455, "Bathinda"],
+      [30.3165, 78.0322, "Dehradun"], [29.9457, 78.1642, "Haridwar"], [30.0869, 78.2676, "Rishikesh"],
+      [29.8543, 77.8880, "Roorkee"], [29.3919, 79.4542, "Nainital"], [29.2183, 79.5130, "Haldwani"],
+      [28.9875, 79.4141, "Rudrapur"], [30.4598, 78.0644, "Mussoorie"], [31.1048, 77.1734, "Shimla"],
+      [32.2432, 77.1892, "Manali"], [32.2190, 76.3234, "Dharamshala"], [32.7266, 74.8570, "Jammu"],
+      [32.9915, 74.9318, "Katra"], [34.0837, 74.7973, "Srinagar"], [34.1526, 77.5771, "Leh"],
+      // West, Central, East, South India
+      [19.0760, 72.8777, "Mumbai"], [18.5204, 73.8567, "Pune"], [21.1458, 79.0882, "Nagpur"],
+      [19.9975, 73.7898, "Nashik"], [19.8762, 75.3433, "Aurangabad"], [16.7050, 74.2433, "Kolhapur"],
+      [23.0225, 72.5714, "Ahmedabad"], [21.1702, 72.8311, "Surat"], [22.3072, 73.1812, "Vadodara"],
+      [22.3039, 70.8022, "Rajkot"], [22.2442, 68.9685, "Dwarka"], [20.8880, 70.4012, "Somnath"],
+      [22.7196, 75.8577, "Indore"], [23.2599, 77.4126, "Bhopal"], [26.2183, 78.1828, "Gwalior"],
+      [23.1815, 79.9864, "Jabalpur"], [23.1765, 75.7885, "Ujjain"], [21.2514, 81.6296, "Raipur"],
+      [22.5726, 88.3639, "Kolkata"], [26.7271, 88.3953, "Siliguri"], [27.0410, 88.2663, "Darjeeling"],
+      [23.5204, 87.3119, "Durgapur"], [23.6739, 86.9524, "Asansol"], [27.3314, 88.6138, "Gangtok"],
+      [26.1445, 91.7362, "Guwahati"], [25.5788, 91.8933, "Shillong"], [20.2961, 85.8245, "Bhubaneswar"],
+      [19.8135, 85.8312, "Puri"], [20.4625, 85.8830, "Cuttack"],
+      [12.9716, 77.5946, "Bengaluru"], [17.3850, 78.4867, "Hyderabad"], [13.0827, 80.2707, "Chennai"],
+      [15.4909, 73.8278, "Goa"], [9.9312, 76.2673, "Kochi"], [8.5241, 76.9366, "Thiruvananthapuram"],
+      [11.0168, 76.9558, "Coimbatore"], [9.9252, 78.1198, "Madurai"], [12.2958, 76.6394, "Mysuru"],
+      [17.6868, 83.2185, "Visakhapatnam"], [16.5062, 80.6480, "Vijayawada"], [13.6288, 79.4192, "Tirupati"],
+      // Major International Hubs
+      [25.2048, 55.2708, "Dubai"], [24.4539, 54.3773, "Abu Dhabi"], [1.3521, 103.8198, "Singapore"],
+      [13.7563, 100.5018, "Bangkok"], [3.1390, 101.6869, "Kuala Lumpur"], [27.7172, 85.3240, "Kathmandu"],
+      [51.5074, -0.1278, "London"], [48.8566, 2.3522, "Paris"], [40.7128, -74.0060, "New York"],
+      [37.7749, -122.4194, "San Francisco"], [35.6762, 139.6503, "Tokyo"], [-33.8688, 151.2093, "Sydney"]
+    ];
+
+    // Secondary towns & highway junctions scanned during "Deep Scan More" (works even offline)
+    const SECONDARY_TOWNS = [
+      // UP & NCR highway / expressway towns
+      [27.7219, 77.5030, "Chhata"], [27.7950, 77.4366, "Kosi Kalan"], [27.4920, 77.4600, "Govardhan"],
+      [27.6486, 77.3772, "Barsana"], [28.0160, 77.4330, "Hodal"], [28.1445, 77.5582, "Jewar"],
+      [28.2500, 77.8500, "Khurja"], [28.4500, 77.6800, "Sikandrabad"], [28.7250, 77.6500, "Pilkhuwa"],
+      [28.7800, 78.1000, "Gajraula"], [28.8330, 78.2330, "Garhmukteshwar"], [28.9040, 78.4670, "Amroha"],
+      [28.8150, 79.4120, "Baheri"], [28.0970, 79.6800, "Tilhar"], [27.6050, 80.1250, "Shahabad"],
+      [27.2700, 80.8300, "Sidhauli"], [26.7830, 81.5500, "Rudauli"], [26.8200, 82.4700, "Harraiya"],
+      [26.7740, 83.0650, "Khalilabad"], [26.7500, 83.6200, "Hata"], [26.6800, 84.1000, "Tamkuhi Raj"],
+      [26.5500, 84.4400, "Mirganj"], [26.1500, 84.7000, "Ekma"], [25.9200, 84.9500, "Dighwara"],
+      [26.9500, 78.8000, "Shikohabad"], [27.1000, 78.6000, "Sirsaganj"], [26.7000, 79.5200, "Auraiya"],
+      [26.4000, 79.8500, "Akbarpur"], [26.1500, 80.0000, "Ghatampur"], [25.8500, 81.4500, "Kunda"],
+      [25.6000, 82.2000, "Handia"], [25.2800, 83.1200, "Mughalsarai"], [25.1000, 83.6200, "Mohania"],
+      [24.9100, 84.1800, "Dehri"], [24.7500, 84.3700, "Aurangabad (BR)"], [24.6300, 84.8000, "Sherghati"],
+      // Bihar & Jharkhand towns
+      [26.4100, 85.1500, "Piprakothi"], [26.3500, 85.3000, "Mehsi"], [26.2500, 85.6200, "Bharwara"],
+      [26.1600, 86.1000, "Sakri"], [26.2100, 86.4400, "Phulparas"], [26.2800, 86.7800, "Bhaptiyahi"],
+      [26.2900, 87.0500, "Simrahi"], [26.3000, 87.2500, "Forbesganj"], [25.9900, 87.4600, "Kasba"],
+      [25.4900, 85.7200, "Barh"], [25.3900, 85.9100, "Mokama"], [25.5600, 85.5500, "Bakhtiyarpur"],
+      [25.8000, 85.5200, "Mahnar"], [25.6700, 85.8500, "Dalsinghsarai"], [25.7300, 86.0300, "Rosera"],
+      [25.1800, 85.0000, "Jehanabad"], [25.0300, 85.4200, "Rajgir"], [24.9800, 85.8500, "Jamui"],
+      [24.4800, 85.5300, "Koderma"], [24.2200, 85.8500, "Barhi"], [23.6300, 85.5200, "Ramgarh"],
+      // Rajasthan, Haryana, Punjab, HP, UK
+      [27.8200, 76.1900, "Behror"], [27.7000, 76.2000, "Kotputli"], [27.3900, 75.9600, "Shahpura"],
+      [26.6000, 74.8600, "Kishangarh"], [26.1000, 74.3200, "Beawar"], [25.7700, 73.3200, "Pali"],
+      [24.9200, 73.8200, "Nathdwara"], [27.0200, 76.3400, "Dausa"], [27.1500, 77.0000, "Mahwa"],
+      [28.3600, 76.9300, "Manesar"], [28.2000, 76.8200, "Dharuhera"], [28.0800, 76.5500, "Bawal"],
+      [29.1200, 77.0100, "Ganaur"], [29.2400, 77.0100, "Samalkha"], [29.5400, 76.9800, "Gharaunda"],
+      [30.1500, 76.8600, "Shahbad"], [30.4800, 76.5900, "Rajpura"], [30.7100, 76.2200, "Khanna"],
+      [31.2200, 75.7700, "Phagwara"], [31.5200, 75.2900, "Beas"], [31.8200, 75.6500, "Dasuya"],
+      [32.2700, 75.6500, "Pathankot"], [30.9200, 77.0900, "Solan"], [31.7100, 76.9300, "Mandi"],
+      [31.9600, 77.1100, "Kullu"], [29.7500, 78.5200, "Kotdwar"], [29.5900, 79.6500, "Almora"],
+      [29.2100, 78.9600, "Kashipur"], [29.1500, 79.2200, "Bazpur"],
+      // West, Central & South highway hubs
+      [18.7500, 73.4100, "Lonavala"], [19.2200, 72.9800, "Thane"], [19.4600, 72.8100, "Virar"],
+      [20.3900, 72.9100, "Vapi"], [20.6100, 72.9300, "Valsad"], [21.7000, 72.9900, "Bharuch"],
+      [22.5600, 72.9500, "Anand"], [23.5900, 72.3700, "Mehsana"], [24.1700, 72.4300, "Palanpur"],
+      [24.5900, 72.7100, "Abu Road"], [22.9700, 76.0500, "Dewas"], [23.2000, 77.0800, "Sehore"],
+      [24.6400, 77.3100, "Guna"], [25.4300, 77.6600, "Shivpuri"], [26.4900, 77.9900, "Morena"],
+      [12.7400, 77.8300, "Hosur"], [12.5200, 78.2100, "Krishnagiri"], [12.9200, 79.1300, "Vellore"],
+      [11.6600, 78.1500, "Salem"], [11.3400, 77.7200, "Erode"], [10.7900, 78.7000, "Tiruchirappalli"],
+      [13.3400, 77.1000, "Tumakuru"], [14.4700, 75.9200, "Davangere"], [15.3600, 75.1200, "Hubballi"],
+      [15.8500, 74.5000, "Belagavi"], [17.6600, 75.9100, "Solapur"], [17.0000, 79.9500, "Suryapet"]
+    ];
+
+    // Common alternate/historical city names for instant offline matching
+    const CITY_ALIASES = {
+      "gurgaon": "Gurugram", "allahabad": "Prayagraj", "banaras": "Varanasi", "benares": "Varanasi",
+      "kashi": "Varanasi", "bombay": "Mumbai", "calcutta": "Kolkata", "madras": "Chennai",
+      "bangalore": "Bengaluru", "poona": "Pune", "baroda": "Vadodara", "mysore": "Mysuru",
+      "cochin": "Kochi", "trivandrum": "Thiruvananthapuram", "vizag": "Visakhapatnam",
+      "simla": "Shimla", "new delhi": "Delhi", "delhi ncr": "Delhi", "ncr": "Delhi",
+      "faizabad": "Ayodhya", "mughal sarai": "Mughalsarai", "ddu": "Mughalsarai",
+      "trichy": "Tiruchirappalli", "hubli": "Hubballi", "belgaum": "Belagavi",
+      "chapra": "Chhapra", "ara": "Arrah", "purnea": "Purnia", "daltonganj": "Hazaribagh",
+      "vrindaban": "Vrindavan", "brindavan": "Vrindavan", "kosi": "Kosi Kalan"
+    };
+
+    // =========================================================================
+    // PHASE 2.1: REUSABLE VIDEO TEMPLATE CONFIGURATION SYSTEM
+    // Single rendering pipeline driven by declarative theme objects.
+    // All 4 templates affect live preview, playback, MediaRecorder & ZIP export.
+    // =========================================================================
+    const VIDEO_TEMPLATES = [
+      {
+        id: "cinematic",
+        name: "Cinematic Explorer",
+        shortDesc: "Deep midnight palette, glowing amber route, documentary serif titles.",
+        baseFill: "#080b12",
+        gridColor: "rgba(255, 214, 107, 0.08)",
+        mapOverlays: [
+          { color: "rgba(10, 14, 26, 0.42)", mode: "source-over" },
+          { color: "rgba(25, 38, 64, 0.28)", mode: "multiply" },
+          { color: "rgba(245, 184, 65, 0.08)", mode: "soft-light" }
+        ],
+        vignetteEdge: "rgba(5, 7, 13, 0.90)",
+        vignetteMid: "rgba(7, 10, 18, 0.48)",
+        vignetteClear: "rgba(7, 10, 18, 0)",
+        route: {
+          mode: "solid",
+          color: "#ffd166",
+          casingColor: "rgba(10, 12, 18, 0.72)",
+          casingWidth: 13,
+          width: 7,
+          glowColor: "rgba(255, 188, 56, 0.85)",
+          glowBlur: 24,
+          dash: null,
+          accentColor: "#fff1c1"
+        },
+        headDot: {
+          style: "glow",
+          radius: 9,
+          haloRadius: 48,
+          coreColor: "#fffdf5",
+          midColor: "rgba(255, 224, 130, 0.95)",
+          outerColor: "rgba(245, 166, 35, 0.45)",
+          fadeColor: "rgba(245, 158, 11, 0)"
+        },
+        markerStyle: "cinematicDot",
+        cityLabelFont: "600 28px 'Playfair Display', Georgia, serif",
+        cityLabelColor: "#fdf6e7",
+        cityLabelShadow: "rgba(0, 0, 0, 0.90)",
+        markerDotColor: "#ffd166",
+        markerRingColor: "rgba(255, 209, 102, 0.55)",
+        hud: {
+          style: "documentary",
+          eyebrow: "TRAVEL DOCUMENTARY",
+          titleColor: "rgba(244, 240, 232, 0.92)",
+          metricColor: "#ffffff",
+          accentColor: "#f3cf7a",
+          subTextColor: "rgba(232, 224, 208, 0.78)",
+          headingFont: "700 40px Inter, sans-serif",
+          metricFont: "800 124px Inter, sans-serif",
+          cityTitleFont: "700 76px 'Playfair Display', Georgia, serif",
+          metaFont: "700 30px Inter, sans-serif",
+          barInactive: "rgba(255, 255, 255, 0.18)",
+          barActiveColor: "#f5b841",
+          barHeight: 7,
+          textShadow: "rgba(0, 0, 0, 0.78)",
+          attributionColor: "rgba(218, 214, 206, 0.62)",
+          useMonthColors: false
+        },
+        decorations: ["filmGrain", "cornerBrackets", "cinemaOutroBars", "hairlineRule"],
+        transition: "cinematicFade",
+        idleBg: "#090d14",
+        idleAccent: "#f3cf7a"
+      },
+      {
+        id: "minimal",
+        name: "Minimal Journey",
+        shortDesc: "Soft cream & pastel tones, thin route line, airy modern typography.",
+        baseFill: "#f5f1ea",
+        gridColor: "rgba(104, 96, 86, 0.11)",
+        mapOverlays: [
+          { color: "rgba(247, 243, 236, 0.66)", mode: "source-over" },
+          { color: "rgba(236, 227, 218, 0.30)", mode: "soft-light" }
+        ],
+        vignetteEdge: "rgba(248, 245, 239, 0.94)",
+        vignetteMid: "rgba(248, 245, 239, 0.68)",
+        vignetteClear: "rgba(248, 245, 239, 0)",
+        route: {
+          mode: "solid",
+          color: "#b96f62",
+          casingColor: "rgba(255, 255, 255, 0.90)",
+          casingWidth: 8,
+          width: 4,
+          glowColor: "rgba(185, 111, 98, 0.20)",
+          glowBlur: 6,
+          dash: null,
+          accentColor: "#e8b4a8"
+        },
+        headDot: {
+          style: "minimalRing",
+          radius: 8,
+          haloRadius: 24,
+          coreColor: "#b96f62",
+          midColor: "rgba(185, 111, 98, 0.28)",
+          outerColor: "rgba(185, 111, 98, 0.10)",
+          fadeColor: "rgba(185, 111, 98, 0)"
+        },
+        markerStyle: "minimalRing",
+        cityLabelFont: "500 25px Inter, -apple-system, sans-serif",
+        cityLabelColor: "#2f2a26",
+        cityLabelShadow: "rgba(255, 255, 255, 0.95)",
+        markerDotColor: "#3c3530",
+        markerRingColor: "#b96f62",
+        hud: {
+          style: "minimal",
+          eyebrow: "JOURNEY LOG",
+          titleColor: "#5e5650",
+          metricColor: "#231f1c",
+          accentColor: "#b96f62",
+          subTextColor: "#756b63",
+          headingFont: "500 32px Inter, -apple-system, sans-serif",
+          metricFont: "300 118px Inter, -apple-system, sans-serif",
+          cityTitleFont: "600 66px Inter, -apple-system, sans-serif",
+          metaFont: "500 26px Inter, -apple-system, sans-serif",
+          barInactive: "rgba(60, 53, 48, 0.14)",
+          barActiveColor: "#b96f62",
+          barHeight: 4,
+          textShadow: "rgba(255, 255, 255, 0)",
+          attributionColor: "rgba(94, 86, 80, 0.60)",
+          useMonthColors: false
+        },
+        decorations: ["minimalBorder"],
+        transition: "softDissolve",
+        idleBg: "#f5f1ea",
+        idleAccent: "#b96f62"
+      },
+      {
+        id: "journal",
+        name: "Travel Journal",
+        shortDesc: "Warm vintage paper, postcard labels, compass & passport stamps.",
+        baseFill: "#e9dbc1",
+        gridColor: "rgba(110, 74, 44, 0.16)",
+        mapOverlays: [
+          { color: "rgba(222, 198, 158, 0.44)", mode: "source-over" },
+          { color: "rgba(122, 82, 46, 0.30)", mode: "color" },
+          { color: "rgba(244, 226, 192, 0.22)", mode: "soft-light" }
+        ],
+        vignetteEdge: "rgba(74, 48, 28, 0.72)",
+        vignetteMid: "rgba(232, 214, 182, 0.56)",
+        vignetteClear: "rgba(232, 214, 182, 0)",
+        route: {
+          mode: "stitched",
+          color: "#9c3d22",
+          casingColor: "rgba(252, 244, 226, 0.82)",
+          casingWidth: 11,
+          width: 6,
+          glowColor: "rgba(78, 42, 18, 0.32)",
+          glowBlur: 8,
+          dash: [14, 10],
+          accentColor: "#d99254"
+        },
+        headDot: {
+          style: "compassPin",
+          radius: 9,
+          haloRadius: 34,
+          coreColor: "#faf1dc",
+          midColor: "rgba(156, 61, 34, 0.90)",
+          outerColor: "rgba(156, 61, 34, 0.30)",
+          fadeColor: "rgba(156, 61, 34, 0)"
+        },
+        markerStyle: "postcardTag",
+        cityLabelFont: "700 24px Georgia, 'Palatino Linotype', serif",
+        cityLabelColor: "#3e2718",
+        cityLabelShadow: "rgba(255, 248, 232, 0)",
+        markerDotColor: "#9c3d22",
+        markerRingColor: "#5c3b24",
+        hud: {
+          style: "journal",
+          eyebrow: "FIELD DIARY • ATLAS RECORD",
+          titleColor: "#4b2f1c",
+          metricColor: "#2d1a0e",
+          accentColor: "#9c3d22",
+          subTextColor: "#634129",
+          headingFont: "700 34px Georgia, 'Playfair Display', serif",
+          metricFont: "700 112px Georgia, 'Playfair Display', serif",
+          cityTitleFont: "700 68px 'Playfair Display', Georgia, serif",
+          metaFont: "700 26px 'Courier New', monospace",
+          barInactive: "rgba(92, 59, 36, 0.22)",
+          barActiveColor: "#9c3d22",
+          barHeight: 9,
+          textShadow: "rgba(250, 240, 218, 0.80)",
+          attributionColor: "rgba(75, 47, 28, 0.68)",
+          useMonthColors: false
+        },
+        decorations: ["paperGrain", "journalStitchFrame", "compassRose", "passportStamp"],
+        transition: "parchmentFade",
+        idleBg: "#e9dbc1",
+        idleAccent: "#9c3d22"
+      },
+      {
+        id: "social",
+        name: "Social Reel",
+        shortDesc: "Vibrant neon-coral accents, bold glass badges, punchy transitions.",
+        baseFill: "#110c24",
+        gridColor: "rgba(130, 118, 255, 0.14)",
+        mapOverlays: [
+          { color: "rgba(22, 14, 48, 0.44)", mode: "source-over" },
+          { color: "rgba(122, 42, 198, 0.22)", mode: "screen" },
+          { color: "rgba(12, 16, 36, 0.22)", mode: "multiply" }
+        ],
+        vignetteEdge: "rgba(12, 8, 28, 0.90)",
+        vignetteMid: "rgba(16, 11, 38, 0.46)",
+        vignetteClear: "rgba(16, 11, 38, 0)",
+        route: {
+          mode: "gradient",
+          color: "#ff4d9e",
+          gradientStops: ["#ff4d9e", "#ff9e3d", "#27e1d9"],
+          casingColor: "rgba(17, 12, 36, 0.72)",
+          casingWidth: 16,
+          width: 9,
+          glowColor: "rgba(255, 77, 158, 0.85)",
+          glowBlur: 26,
+          dash: null,
+          accentColor: "#27e1d9"
+        },
+        headDot: {
+          style: "pulseRing",
+          radius: 11,
+          haloRadius: 56,
+          coreColor: "#ffffff",
+          midColor: "rgba(39, 225, 217, 0.95)",
+          outerColor: "rgba(255, 77, 158, 0.50)",
+          fadeColor: "rgba(255, 77, 158, 0)"
+        },
+        markerStyle: "pillBadge",
+        cityLabelFont: "800 24px Inter, -apple-system, sans-serif",
+        cityLabelColor: "#ffffff",
+        cityLabelShadow: "rgba(0, 0, 0, 0.45)",
+        markerDotColor: "#27e1d9",
+        markerRingColor: "#ff4d9e",
+        hud: {
+          style: "social",
+          eyebrow: "YEAR RECAP • ON THE MOVE",
+          titleColor: "#e4ddff",
+          metricColor: "#ffffff",
+          accentColor: "#27e1d9",
+          secondaryAccent: "#ff4d9e",
+          subTextColor: "#ffd166",
+          headingFont: "800 32px Inter, -apple-system, sans-serif",
+          metricFont: "900 118px Inter, -apple-system, sans-serif",
+          cityTitleFont: "900 66px Inter, -apple-system, sans-serif",
+          metaFont: "800 27px Inter, -apple-system, sans-serif",
+          barInactive: "rgba(255, 255, 255, 0.18)",
+          barActiveColor: "#ff4d9e",
+          barHeight: 11,
+          textShadow: "rgba(15, 8, 36, 0.80)",
+          attributionColor: "rgba(220, 212, 255, 0.60)",
+          useMonthColors: true
+        },
+        decorations: ["socialAccentBars", "subtleBokeh"],
+        transition: "dynamicPop",
+        idleBg: "#120c28",
+        idleAccent: "#ff4d9e"
+      },
+      {
+        id: "satellite",
+        name: "Satellite Journey",
+        badge: "New • Map Hero",
+        isWide: true,
+        shortDesc: "Realistic satellite terrain, month-colored route, glowing gold marker & 12-month travel timeline.",
+        baseFill: "#101c15",
+        gridColor: "rgba(255, 244, 210, 0.08)",
+        mapOverlays: [
+          { color: "rgba(8, 16, 11, 0.14)", mode: "source-over" }
+        ],
+        vignetteEdge: "rgba(5, 10, 7, 0.88)",
+        vignetteMid: "rgba(6, 12, 8, 0.44)",
+        vignetteClear: "rgba(6, 12, 8, 0)",
+        route: {
+          mode: "monthColors",
+          color: "#FBA949",
+          casingColor: "rgba(5, 10, 7, 0.56)",
+          casingWidth: 12,
+          width: 7,
+          glowColor: "rgba(0, 0, 0, 0.42)",
+          glowBlur: 8,
+          dash: null,
+          accentColor: "#F3E0B2"
+        },
+        headDot: {
+          style: "glow",
+          radius: 9.5,
+          haloRadius: 48,
+          coreColor: "#ffffff",
+          midColor: "rgba(255, 240, 165, 0.96)",
+          outerColor: "rgba(255, 198, 70, 0.44)",
+          fadeColor: "rgba(255, 180, 40, 0)"
+        },
+        markerStyle: "satelliteDot",
+        cityLabelFont: "600 28px Inter, -apple-system, sans-serif",
+        cityLabelColor: "#FFFFFF",
+        cityLabelShadow: "rgba(0, 0, 0, 0.92)",
+        markerDotColor: "#FFFFFF",
+        markerRingColor: "rgba(255, 255, 255, 0.65)",
+        hud: {
+          style: "satellite",
+          eyebrow: "",
+          titleColor: "rgba(248, 250, 249, 0.96)",
+          metricColor: "#FFFFFF",
+          accentColor: "#F3D991",
+          subTextColor: "#F3D991",
+          headingFont: "700 44px Inter, -apple-system, sans-serif",
+          metricFont: "800 124px Inter, -apple-system, sans-serif",
+          cityTitleFont: "700 76px 'Playfair Display', Georgia, serif",
+          metaFont: "700 31px Inter, -apple-system, sans-serif",
+          barInactive: "rgba(155, 165, 159, 0.24)",
+          barActiveColor: "#FBA949",
+          barHeight: 10,
+          textShadow: "rgba(0, 0, 0, 0.78)",
+          attributionColor: "rgba(218, 224, 220, 0.76)",
+          useMonthColors: true
+        },
+        decorations: ["satelliteTerrainFallback"],
+        transition: "cinematicFade",
+        idleBg: "#0d1711",
+        idleAccent: "#F3D991"
+      }
+    ];
+
+    const DEFAULT_TEMPLATE_ID = "cinematic";
+    let selectedTemplateId = DEFAULT_TEMPLATE_ID;
+
+    function getActiveTemplate() {
+      return VIDEO_TEMPLATES.find(t => t.id === selectedTemplateId) || VIDEO_TEMPLATES[0];
+    }
+
+    // Deterministic pseudo-random helper so every frame renders identically
+    function seededNoise(seed) {
+      const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    function drawRoundedRect(targetCtx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      targetCtx.beginPath();
+      targetCtx.moveTo(x + radius, y);
+      targetCtx.arcTo(x + w, y, x + w, y + h, radius);
+      targetCtx.arcTo(x + w, y + h, x, y + h, radius);
+      targetCtx.arcTo(x, y + h, x, y, radius);
+      targetCtx.arcTo(x, y, x + w, y, radius);
+      targetCtx.closePath();
+    }
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let allParsedPoints = [];
+    let selectedYearLabel = "All Years";
+    let rawPointsCache = null;
+    let cleanedPointsCache = [];
+    let track = [];
+    let cameraStates = [];
+    let detectedCities = [];
+    let unmappedWaypoints = [];
+    let activeMonths = new Set(); // Months (0..11) with recorded travel activity
+    let totalKm = 0;
+    let routeBounds = { minLat: 0, maxLat: 0, minLon: 0, maxLon: 0, centerLat: 26, centerLon: 80, fullZoom: 6 };
+    let tripSummaryTitle = "Year in Review";
+
+    let currentFrame = 0;
+    let isPlaying = false;
+    let isRecording = false;
+    let cancelRecording = false;
+    let rafId = null;
+
+    const MAX_TILE_CACHE = 450;
+    const TILE_TIMEOUT_MS = 10000;
+    const MAX_UPLOAD_BYTES = 150 * 1024 * 1024; // 150 MB upload cap
+    const MAX_JSON_UNCOMPRESSED_BYTES = 250 * 1024 * 1024; // 250 MB ZIP-entry guard
+    const tileCache = new Map();
+    const pendingTileLoads = new Map();
+
+    // Object URLs kept alive until next render
+    let lastZipUrl = null;
+    let lastVidUrl = null;
+    let lastZipBlob = null;
+    let lastVidBlob = null;
+    let lastVidFilename = "travel_timeline.mp4";
+    let lastZipFilename = "travel_timeline.zip";
+
+    // DOM Elements
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const fileInput = document.getElementById("fileInput");
+    const browseBtn = document.getElementById("browseBtn");
+    const dropZone = document.getElementById("dropZone");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const privacySlider = document.getElementById("privacySlider");
+    const privacyVal = document.getElementById("privacyVal");
+    const enrichCitiesBtn = document.getElementById("enrichCitiesBtn");
+    const cityStatusText = document.getElementById("cityStatusText");
+    const cityChips = document.getElementById("cityChips");
+    const customCityInput = document.getElementById("customCityInput");
+    const addCustomCityBtn = document.getElementById("addCustomCityBtn");
+    const customCityMsg = document.getElementById("customCityMsg");
+    const previewBtn = document.getElementById("previewBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const recordBtn = document.getElementById("recordBtn");
+    const statusText = document.getElementById("statusText");
+    const progressPct = document.getElementById("progressPct");
+    const progressBar = document.getElementById("progressBar");
+    const frameScrubber = document.getElementById("frameScrubber");
+    const timeLabel = document.getElementById("timeLabel");
+    const templateGrid = document.getElementById("templateGrid");
+    const templateLockHint = document.getElementById("templateLockHint");
+    const activeTemplateBadge = document.getElementById("activeTemplateBadge");
+    const statsGrid = document.getElementById("statsGrid");
+    const statPoints = document.getElementById("statPoints");
+    const statKm = document.getElementById("statKm");
+    const statCities = document.getElementById("statCities");
+    const yearSelect = document.getElementById("yearSelect");
+    const downloadBox = document.getElementById("downloadBox");
+    const downloadZipBtn = document.getElementById("downloadZipBtn");
+    const downloadVidBtn = document.getElementById("downloadVidBtn");
+    const openTabBtn = document.getElementById("openTabBtn");
+    const renderedVideo = document.getElementById("renderedVideo");
+    const downloadHint = document.getElementById("downloadHint");
+    const formatBadge = document.getElementById("formatBadge");
+    const shareBtn = document.getElementById("shareBtn");
+
+    // =========================================================================
+    // GEOGRAPHIC & WEB MERCATOR MATH
+    // =========================================================================
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371.0;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function latLonToWorld(lat, lon, zoom) {
+      const clampedLat = Math.max(-85.0511, Math.min(85.0511, lat));
+      const scale = Math.pow(2, zoom) * 256;
+      const x = ((lon + 180) / 360) * scale;
+      const rad = clampedLat * Math.PI / 180;
+      const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * scale;
+      return { x, y };
+    }
+
+    function parseLatLngString(str) {
+      if (typeof str !== "string") return null;
+      const cleaned = str.replace(/°/g, "").replace(/^geo:/i, "").split(",");
+      if (cleaned.length < 2) return null;
+      const lat = parseFloat(cleaned[0].trim());
+      const lon = parseFloat(cleaned[1].trim());
+      if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
+      if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+      return { lat, lon };
+    }
+
+    function setProgress(msg, pct) {
+      statusText.textContent = msg;
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      progressPct.textContent = `${clamped}%`;
+      progressBar.style.width = `${clamped}%`;
+    }
+
+    // =========================================================================
+    // TIMELINE JSON PARSER (MODERN ON-DEVICE & LEGACY TAKEOUT SCHEMAS)
+    // =========================================================================
+    function extractPointsFromTimelineJSON(data) {
+      const pts = [];
+
+      // 1. Modern on-device Google Maps export ("semanticSegments")
+      if (Array.isArray(data.semanticSegments)) {
+        for (const seg of data.semanticSegments) {
+          if (Array.isArray(seg.timelinePath)) {
+            for (const p of seg.timelinePath) {
+              if (p.point && p.time) {
+                const ll = parseLatLngString(p.point);
+                const dt = new Date(p.time);
+                if (ll && !isNaN(dt.getTime())) pts.push({ dt, lat: ll.lat, lon: ll.lon });
+              }
+            }
+          }
+          if (seg.visit && seg.startTime) {
+            const locStr = seg.visit?.topCandidate?.placeLocation?.latLng;
+            const ll = parseLatLngString(locStr);
+            const dt = new Date(seg.startTime);
+            if (ll && !isNaN(dt.getTime())) pts.push({ dt, lat: ll.lat, lon: ll.lon });
+          }
+          if (seg.activity) {
+            const sLL = parseLatLngString(seg.activity?.start?.latLng);
+            const eLL = parseLatLngString(seg.activity?.end?.latLng);
+            if (sLL && seg.startTime) {
+              const dt = new Date(seg.startTime);
+              if (!isNaN(dt.getTime())) pts.push({ dt, lat: sLL.lat, lon: sLL.lon });
+            }
+            if (eLL && seg.endTime) {
+              const dt = new Date(seg.endTime);
+              if (!isNaN(dt.getTime())) pts.push({ dt, lat: eLL.lat, lon: eLL.lon });
+            }
+          }
+        }
+      }
+
+      // 2. Modern "rawSignals" fallback
+      if (pts.length === 0 && Array.isArray(data.rawSignals)) {
+        for (const sig of data.rawSignals) {
+          const pos = sig.position;
+          if (pos && pos.LatLng && pos.timestamp) {
+            const ll = parseLatLngString(pos.LatLng);
+            const dt = new Date(pos.timestamp);
+            if (ll && !isNaN(dt.getTime())) pts.push({ dt, lat: ll.lat, lon: ll.lon });
+          }
+        }
+      }
+
+      // 3. Legacy Google Takeout "locations" (latitudeE7 / longitudeE7)
+      if (pts.length === 0 && Array.isArray(data.locations)) {
+        for (const loc of data.locations) {
+          if (loc.latitudeE7 != null && loc.longitudeE7 != null) {
+            const ts = loc.timestamp || (loc.timestampMs ? Number(loc.timestampMs) : null);
+            if (!ts) continue;
+            const dt = new Date(ts);
+            if (!isNaN(dt.getTime())) {
+              pts.push({ dt, lat: loc.latitudeE7 / 1e7, lon: loc.longitudeE7 / 1e7 });
+            }
+          }
+        }
+      }
+
+      return pts;
+    }
+
+    // =========================================================================
+    // PRIVACY MASKING, TRACK INTERPOLATION & VISITED/CROSSED CITY DETECTION
+    // =========================================================================
+    function processPoints(rawPoints, yearLabel) {
+      rawPointsCache = rawPoints;
+      selectedYearLabel = yearLabel;
+
+      // Sort chronologically
+      const sorted = [...rawPoints].sort((a, b) => a.dt - b.dt);
+
+      // Auto-detect top 2 most frequent stationary clusters (Home & Work)
+      const gridCounts = new Map();
+      for (const p of sorted) {
+        const key = `${p.lat.toFixed(2)},${p.lon.toFixed(2)}`;
+        gridCounts.set(key, (gridCounts.get(key) || 0) + 1);
+      }
+      const privateCenters = [...gridCounts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 2)
+        .map(([k]) => {
+          const [lat, lon] = k.split(",").map(Number);
+          return { lat, lon };
+        });
+
+      const privacyRadiusKm = parseFloat(privacySlider.value);
+
+      // Apply privacy snap and remove tiny stationary jitter
+      const cleaned = [];
+      for (const p of sorted) {
+        let lat = p.lat;
+        let lon = p.lon;
+        for (const c of privateCenters) {
+          if (haversineKm(lat, lon, c.lat, c.lon) < privacyRadiusKm) {
+            lat = c.lat;
+            lon = c.lon;
+            break;
+          }
+        }
+        if (cleaned.length > 0) {
+          const prev = cleaned[cleaned.length - 1];
+          const d = haversineKm(prev.lat, prev.lon, lat, lon);
+          if (d < 0.08) continue;
+        }
+        cleaned.push({ dt: p.dt, lat, lon });
+      }
+
+      if (cleaned.length < 2) {
+        resetImportUIState();
+        setProgress("Not enough travel movement found to animate.", 0);
+        return;
+      }
+      cleanedPointsCache = cleaned;
+
+      // Compute cumulative kilometres
+      const cumKm = [0];
+      for (let i = 1; i < cleaned.length; i++) {
+        const d = haversineKm(cleaned[i - 1].lat, cleaned[i - 1].lon, cleaned[i].lat, cleaned[i].lon);
+        cumKm.push(cumKm[i - 1] + d);
+      }
+      totalKm = cumKm[cumKm.length - 1];
+
+      // Evenly sample ANIM_FRAMES (750 frames) so the glowing dot never pauses or cuts
+      activeMonths = new Set();
+      for (const p of cleaned) activeMonths.add(p.dt.getMonth());
+      track = [];
+      for (let f = 0; f < ANIM_FRAMES; f++) {
+        const idx = (f / (ANIM_FRAMES - 1)) * (cleaned.length - 1);
+        const i0 = Math.floor(idx);
+        const i1 = Math.min(i0 + 1, cleaned.length - 1);
+        const frac = idx - i0;
+        const p0 = cleaned[i0];
+        const p1 = cleaned[i1];
+        const dt = new Date(p0.dt.getTime() + (p1.dt.getTime() - p0.dt.getTime()) * frac);
+        track.push({
+          dt,
+          lat: p0.lat + (p1.lat - p0.lat) * frac,
+          lon: p0.lon + (p1.lon - p0.lon) * frac,
+          km: cumKm[i0] + (cumKm[i1] - cumKm[i0]) * frac,
+          month: dt.getMonth() // 0..11
+        });
+      }
+
+      // Compute route bounding box for final 3-second zoom-out reveal
+      let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+      for (const p of track) {
+        if (p.lat < minLat) minLat = p.lat;
+        if (p.lat > maxLat) maxLat = p.lat;
+        if (p.lon < minLon) minLon = p.lon;
+        if (p.lon > maxLon) maxLon = p.lon;
+      }
+      const centerLat = (minLat + maxLat) / 2;
+      const centerLon = (minLon + maxLon) / 2;
+      const latSpan = Math.max(0.15, maxLat - minLat);
+      const lonSpan = Math.max(0.15, maxLon - minLon);
+      const zoomW = Math.log2((WIDTH * 0.72 * 360) / (lonSpan * 256));
+      const zoomH = Math.log2((HEIGHT * 0.50 * 360) / (latSpan * 256));
+      const fullZoom = Math.max(4.0, Math.min(10.0, Math.min(zoomW, zoomH)));
+      routeBounds = { minLat, maxLat, minLon, maxLon, centerLat, centerLon, fullZoom };
+
+      // Precompute smooth camera choreography (follow dot + dynamic zoom + 3s final zoom-out)
+      cameraStates = [];
+      let camLat = track[0].lat;
+      let camLon = track[0].lon;
+      let camZoom = 8.4;
+
+      for (let f = 0; f < TOTAL_FRAMES; f++) {
+        if (f < ANIM_FRAMES) {
+          const cur = track[f];
+          const winStart = Math.max(0, f - 8);
+          const winEnd = Math.min(ANIM_FRAMES - 1, f + 8);
+          const localDist = Math.abs(track[winEnd].km - track[winStart].km);
+          // Zoom in closer in dense urban areas, pull back smoothly on fast highway corridors
+          const targetZoom = localDist > 120 ? 6.6 : localDist > 40 ? 7.6 : 8.9;
+          camLat += (cur.lat - camLat) * 0.11;
+          camLon += (cur.lon - camLon) * 0.11;
+          camZoom += (targetZoom - camZoom) * 0.045;
+          cameraStates.push({ lat: camLat, lon: camLon, zoom: camZoom });
+        } else {
+          // Smooth S-curve zoom-out over final 3 seconds
+          const t = (f - ANIM_FRAMES) / Math.max(1, TOTAL_FRAMES - ANIM_FRAMES - 1);
+          const ease = t * t * (3 - 2 * t);
+          const startState = cameraStates[ANIM_FRAMES - 1];
+          cameraStates.push({
+            lat: startState.lat + (centerLat - startState.lat) * ease,
+            lon: startState.lon + (centerLon - startState.lon) * ease,
+            zoom: startState.zoom + (fullZoom - startState.zoom) * ease
+          });
+        }
+      }
+
+      // Detect ALL visited AND crossed cities instantly using offline gazetteer
+      detectCitiesAlongRoute(track);
+
+      // Update UI stats & enable buttons
+      statsGrid.classList.remove("hidden");
+      statPoints.textContent = cleaned.length.toLocaleString();
+      statKm.textContent = `${Math.round(totalKm).toLocaleString()} km`;
+      statCities.textContent = detectedCities.length.toString();
+
+      previewBtn.disabled = false;
+      recordBtn.disabled = false;
+      frameScrubber.disabled = false;
+      enrichCitiesBtn.disabled = false;
+      customCityInput.disabled = false;
+      addCustomCityBtn.disabled = false;
+      customCityMsg.className = "text-[11px] text-rose-800/60 min-h-[1rem] px-1";
+      customCityMsg.textContent = "Only cities located along your travelled route (within 30 km) can be added.";
+      frameScrubber.value = 0;
+      currentFrame = 0;
+
+      setProgress(`Loaded ${cleaned.length.toLocaleString()} points & ${detectedCities.length} cities (Home/Work hidden)`, 100);
+      renderFrame(0);
+    }
+
+    function detectCitiesAlongRoute(routeTrack) {
+      const foundMap = new Map();
+      // Scan against full-resolution route segments so highway/train cities are never skipped
+      for (const [clat, clon, cname] of CITY_GAZETTEER) {
+        // Quick bounding-box reject against the entire trip
+        if (
+          clat < routeBounds.minLat - 0.35 || clat > routeBounds.maxLat + 0.35 ||
+          clon < routeBounds.minLon - 0.35 || clon > routeBounds.maxLon + 0.35
+        ) {
+          continue;
+        }
+        const match = findClosestRoutePoint(clat, clon, 22);
+        if (match.minDist <= 22 && !foundMap.has(cname)) {
+          foundMap.set(cname, { lat: clat, lon: clon, name: cname, firstFrame: match.frame, source: "instant" });
+        }
+      }
+
+      detectedCities = [...foundMap.values()].sort((a, b) => a.firstFrame - b.firstFrame);
+
+      // Find spatial route gaps >15 km away from any already-detected city for Deep Scan More
+      unmappedWaypoints = buildUnmappedWaypoints();
+
+      updateCityUI();
+    }
+
+    function buildUnmappedWaypoints() {
+      const waypoints = [];
+      const src = cleanedPointsCache.length >= 2 ? cleanedPointsCache : track;
+      if (src.length < 2) return waypoints;
+      const denom = Math.max(1, src.length - 1);
+
+      let accumKm = 0;
+      for (let i = 0; i < src.length - 1 && waypoints.length < 16; i++) {
+        const p0 = src[i];
+        const p1 = src[i + 1];
+        const segKm = haversineKm(p0.lat, p0.lon, p1.lat, p1.lon);
+        // Skip flight/teleport gaps > 350 km
+        if (segKm > 350) continue;
+
+        // Sample along long highway/train segments every ~35 km
+        const steps = Math.max(1, Math.ceil(segKm / 35));
+        for (let s = 0; s < steps && waypoints.length < 16; s++) {
+          const frac = s / steps;
+          const lat = p0.lat + (p1.lat - p0.lat) * frac;
+          const lon = p0.lon + (p1.lon - p0.lon) * frac;
+          accumKm += segKm / steps;
+          if (accumKm < 25 && i > 0) continue;
+
+          const nearKnown = detectedCities.some(c => haversineKm(lat, lon, c.lat, c.lon) < 15);
+          const nearQueued = waypoints.some(w => haversineKm(lat, lon, w.lat, w.lon) < 22);
+          if (!nearKnown && !nearQueued) {
+            const framePos = Math.round(((i + frac) / denom) * (ANIM_FRAMES - 1));
+            waypoints.push({ lat, lon, firstFrame: framePos });
+            accumKm = 0;
+          }
+        }
+      }
+      return waypoints;
+    }
+
+    function updateCityUI() {
+      statCities.textContent = detectedCities.length.toString();
+      cityChips.innerHTML = "";
+      for (const c of detectedCities) {
+        const chip = document.createElement("span");
+        chip.className = c.source === "custom"
+          ? "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-pink-500 text-white shadow-sm"
+          : "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white text-rose-900 border border-pink-200 shadow-xs";
+
+        const label = document.createElement("span");
+        label.textContent = c.name;
+        chip.appendChild(label);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.title = `Remove ${c.name}`;
+        removeBtn.className = c.source === "custom"
+          ? "ml-0.5 text-pink-100 hover:text-white font-bold leading-none cursor-pointer"
+          : "ml-0.5 text-rose-400 hover:text-rose-700 font-bold leading-none cursor-pointer";
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", () => {
+          detectedCities = detectedCities.filter(item => item !== c);
+          updateCityUI();
+          renderFrame(currentFrame);
+        });
+        chip.appendChild(removeBtn);
+
+        cityChips.appendChild(chip);
+      }
+
+      if (detectedCities.length >= 2) {
+        tripSummaryTitle = `${detectedCities[0].name} to ${detectedCities[detectedCities.length - 1].name}`;
+      } else if (detectedCities.length === 1) {
+        tripSummaryTitle = selectedYearLabel === "All Years"
+          ? detectedCities[0].name
+          : `${detectedCities[0].name} • ${selectedYearLabel}`;
+      } else {
+        tripSummaryTitle = selectedYearLabel === "All Years"
+          ? "Travel Year in Review"
+          : `${selectedYearLabel} Year in Review`;
+      }
+
+      if (unmappedWaypoints.length > 0) {
+        cityStatusText.textContent = `${detectedCities.length} cities found • Tap 'Deep Scan More' to find smaller towns`;
+      } else {
+        cityStatusText.textContent = `${detectedCities.length} visited & crossed cities ready`;
+      }
+    }
+
+    // Helper: fetch with strict timeout so network stalls can never freeze Deep Scan
+    async function fetchJsonWithTimeout(url, timeoutMs = 3000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setCacheTile(key, value) {
+      // Bound decoded bitmap cache memory across repeated imports/sessions
+      if (tileCache.has(key)) tileCache.delete(key);
+      tileCache.set(key, value);
+      if (tileCache.size > MAX_TILE_CACHE) {
+        const oldestKey = tileCache.keys().next().value;
+        tileCache.delete(oldestKey);
+      }
+    }
+
+    function resetExportArtifacts() {
+      if (lastZipUrl) { URL.revokeObjectURL(lastZipUrl); lastZipUrl = null; }
+      if (lastVidUrl) { URL.revokeObjectURL(lastVidUrl); lastVidUrl = null; }
+      lastZipBlob = null;
+      lastVidBlob = null;
+      if (renderedVideo) {
+        renderedVideo.pause();
+        renderedVideo.removeAttribute("src");
+        renderedVideo.load();
+      }
+      if (downloadBox) downloadBox.classList.add("hidden");
+      if (shareBtn) shareBtn.classList.add("hidden");
+      if (formatBadge) formatBadge.textContent = "";
+    }
+
+    function resetImportUIState() {
+      stopPlayback();
+      resetExportArtifacts();
+      rawPointsCache = null;
+      cleanedPointsCache = [];
+      track = [];
+      cameraStates = [];
+      detectedCities = [];
+      unmappedWaypoints = [];
+      activeMonths = new Set();
+      totalKm = 0;
+      currentFrame = 0;
+      if (statsGrid) statsGrid.classList.add("hidden");
+      if (cityChips) cityChips.textContent = "";
+      if (previewBtn) previewBtn.disabled = true;
+      if (recordBtn) recordBtn.disabled = true;
+      if (frameScrubber) { frameScrubber.disabled = true; frameScrubber.value = 0; }
+      if (timeLabel) timeLabel.textContent = "0.0s";
+      if (enrichCitiesBtn) enrichCitiesBtn.disabled = true;
+      if (customCityInput) customCityInput.disabled = true;
+      if (addCustomCityBtn) addCustomCityBtn.disabled = true;
+      drawIdleScreen(getActiveTemplate());
+    }
+
+    async function reverseGeocodeTown(lat, lon) {
+      // Privacy hardening: round online reverse-geocoding coordinates to ~1.1 km (2 decimals)
+      // instead of ~11 m (4 decimals) so exact home/street locations are never queried.
+      const qLat = lat.toFixed(2);
+      const qLon = lon.toFixed(2);
+
+      // Race BigDataCloud & Photon in parallel for fast, reliable browser lookup
+      const bdcPromise = fetchJsonWithTimeout(
+        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${qLat}&longitude=${qLon}&localityLanguage=en`,
+        2800
+      ).then((d) => {
+        const name = (d?.city || d?.locality || "").trim();
+        if (!name || /district|division|tehsil|taluka/i.test(name)) throw new Error("empty");
+        return name;
+      });
+
+      const photonPromise = fetchJsonWithTimeout(
+        `https://photon.komoot.io/reverse?lat=${qLat}&lon=${qLon}`,
+        2800
+      ).then((d) => {
+        const p = d?.features?.[0]?.properties;
+        const name = (p?.city || p?.town || p?.village || p?.name || "").trim();
+        if (!name) throw new Error("empty");
+        return name;
+      });
+
+      try {
+        return await Promise.any([bdcPromise, photonPromise]);
+      } catch (_) {
+        // Fallback: OpenStreetMap Nominatim
+        const nom = await fetchJsonWithTimeout(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${qLat}&lon=${qLon}&zoom=10&accept-language=en`,
+          2800
+        );
+        const addr = nom?.address;
+        if (addr) {
+          return (addr.city || addr.town || addr.village || addr.municipality || addr.county || "").trim();
+        }
+        return "";
+      }
+    }
+
+    // Deep Scan More: Instant offline secondary-town pass + parallel online reverse-geocoding
+    let isDeepScanning = false;
+    let cancelDeepScan = false;
+
+    enrichCitiesBtn.addEventListener("click", async () => {
+      if (isDeepScanning) {
+        cancelDeepScan = true;
+        enrichCitiesBtn.textContent = "Stopping...";
+        return;
+      }
+      if (!track.length) return;
+
+      isDeepScanning = true;
+      cancelDeepScan = false;
+      enrichCitiesBtn.textContent = "Stop Scan";
+
+      const existingNames = new Set(detectedCities.map(c => c.name.toLowerCase()));
+      let addedOffline = 0;
+      let addedOnline = 0;
+      let onlineFailed = 0;
+
+      try {
+        // Pass 1: Instant offline scan of secondary towns & highway junctions along route segments
+        cityStatusText.textContent = "Scanning highway towns & junctions...";
+        for (const [clat, clon, cname] of SECONDARY_TOWNS) {
+          if (existingNames.has(cname.toLowerCase())) continue;
+          if (
+            clat < routeBounds.minLat - 0.3 || clat > routeBounds.maxLat + 0.3 ||
+            clon < routeBounds.minLon - 0.3 || clon > routeBounds.maxLon + 0.3
+          ) {
+            continue;
+          }
+          const match = findClosestRoutePoint(clat, clon, 18);
+          if (match.minDist <= 18) {
+            existingNames.add(cname.toLowerCase());
+            detectedCities.push({ lat: clat, lon: clon, name: cname, firstFrame: match.frame, source: "scan" });
+            addedOffline++;
+          }
+        }
+        if (addedOffline > 0) {
+          detectedCities.sort((a, b) => a.firstFrame - b.firstFrame);
+          updateCityUI();
+          renderFrame(currentFrame);
+        }
+
+        // Pass 2: Online reverse-geocoding for remaining spatial gaps along the route
+        const targets = buildUnmappedWaypoints();
+        if (targets.length > 0) {
+          const allowOnline = window.confirm(
+            `Offline scan complete (+${addedOffline} added).\n\nLook up ${targets.length} remaining gap locations online?\nThis sends approximate (~1.1 km rounded) coordinates to BigDataCloud, Komoot Photon, or OpenStreetMap Nominatim. Your raw file, timestamps, and masked Home/Work radius are never sent.`
+          );
+          if (!allowOnline) {
+            unmappedWaypoints = targets;
+            updateCityUI();
+            renderFrame(currentFrame);
+            cityStatusText.textContent = `Offline scan done — ${detectedCities.length} cities (+${addedOffline} added). Online lookup skipped.`;
+            return;
+          }
+        }
+        let completed = 0;
+        const batchSize = 4;
+
+        for (let i = 0; i < targets.length; i += batchSize) {
+          if (cancelDeepScan) break;
+          const batch = targets.slice(i, i + batchSize);
+          cityStatusText.textContent = `Online town scan (${completed}/${targets.length})...`;
+
+          const results = await Promise.all(
+            batch.map(async (wp) => {
+              const name = await reverseGeocodeTown(wp.lat, wp.lon);
+              return { wp, name };
+            })
+          );
+
+          let batchAdded = 0;
+          for (const { wp, name } of results) {
+            completed++;
+            if (!name) {
+              onlineFailed++;
+            } else if (!existingNames.has(name.toLowerCase())) {
+              existingNames.add(name.toLowerCase());
+              detectedCities.push({ lat: wp.lat, lon: wp.lon, name, firstFrame: wp.firstFrame, source: "scan" });
+              addedOnline++;
+              batchAdded++;
+            }
+          }
+
+          if (batchAdded > 0) {
+            detectedCities.sort((a, b) => a.firstFrame - b.firstFrame);
+            updateCityUI();
+            renderFrame(currentFrame);
+          }
+        }
+
+        const totalAdded = addedOffline + addedOnline;
+        unmappedWaypoints = buildUnmappedWaypoints();
+        updateCityUI();
+        renderFrame(currentFrame);
+
+        if (cancelDeepScan) {
+          cityStatusText.textContent = `Scan stopped — ${detectedCities.length} cities (+${totalAdded} added)`;
+        } else if (targets.length > 0 && onlineFailed === targets.length && addedOffline === 0) {
+          cityStatusText.textContent = `Online lookup blocked by browser — use '+ Add City' below to add any town.`;
+        } else if (totalAdded > 0) {
+          cityStatusText.textContent = `Deep scan complete — ${detectedCities.length} cities (+${totalAdded} new towns added)`;
+        } else {
+          cityStatusText.textContent = `Deep scan complete — all ${detectedCities.length} towns along your route are already listed.`;
+        }
+      } finally {
+        isDeepScanning = false;
+        cancelDeepScan = false;
+        enrichCitiesBtn.textContent = "Deep Scan More";
+        enrichCitiesBtn.disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // CUSTOM ADD CITY (STRICTLY VALIDATED AGAINST TRAVELLED ROUTE)
+    // =========================================================================
+    const CUSTOM_CITY_MAX_ROUTE_DIST_KM = 30;
+    const MAX_GROUND_SEGMENT_KM = 350; // Ignore straight-line flight jumps when matching segments
+
+    // Accurate distance from a city coordinate to a route line segment (A -> B)
+    function pointToSegmentKm(pLat, pLon, aLat, aLon, bLat, bLon) {
+      const cosLat = Math.cos(pLat * Math.PI / 180);
+      const ax = (aLon - pLon) * cosLat;
+      const ay = aLat - pLat;
+      const bx = (bLon - pLon) * cosLat;
+      const by = bLat - pLat;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+      let t = 0;
+      if (lenSq > 1e-12) {
+        t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq));
+      }
+      const closestLat = aLat + (bLat - aLat) * t;
+      const closestLon = aLon + (bLon - aLon) * t;
+      return { dist: haversineKm(pLat, pLon, closestLat, closestLon), t };
+    }
+
+    function findClosestRoutePoint(lat, lon, thresholdKm = CUSTOM_CITY_MAX_ROUTE_DIST_KM) {
+      let minDist = Infinity;
+      let firstEntryFrame = -1;
+      let closestFrame = 0;
+
+      const src = cleanedPointsCache.length >= 2 ? cleanedPointsCache : track;
+      const denom = Math.max(1, src.length - 1);
+
+      // Check every full-resolution GPS point & ground segment (catches brief stops & highway crossings)
+      for (let i = 0; i < src.length; i++) {
+        const p0 = src[i];
+        const ptDist = haversineKm(lat, lon, p0.lat, p0.lon);
+        const ptFrame = Math.round((i / denom) * (ANIM_FRAMES - 1));
+        if (ptDist <= thresholdKm && firstEntryFrame === -1) {
+          firstEntryFrame = ptFrame;
+        }
+        if (ptDist < minDist) {
+          minDist = ptDist;
+          closestFrame = ptFrame;
+        }
+
+        if (i < src.length - 1) {
+          const p1 = src[i + 1];
+          // Quick bounding-box reject before segment math
+          const minLat = Math.min(p0.lat, p1.lat) - 0.5;
+          const maxLat = Math.max(p0.lat, p1.lat) + 0.5;
+          const minLon = Math.min(p0.lon, p1.lon) - 0.5;
+          const maxLon = Math.max(p0.lon, p1.lon) + 0.5;
+          if (lat < minLat || lat > maxLat || lon < minLon || lon > maxLon) continue;
+
+          // Only interpolate along ground travel segments (<= 350 km), not flights
+          if (haversineKm(p0.lat, p0.lon, p1.lat, p1.lon) <= MAX_GROUND_SEGMENT_KM) {
+            const seg = pointToSegmentKm(lat, lon, p0.lat, p0.lon, p1.lat, p1.lon);
+            const segFrame = Math.round(((i + seg.t) / denom) * (ANIM_FRAMES - 1));
+            if (seg.dist <= thresholdKm && firstEntryFrame === -1) {
+              firstEntryFrame = segFrame;
+            }
+            if (seg.dist < minDist) {
+              minDist = seg.dist;
+              closestFrame = segFrame;
+            }
+          }
+        }
+      }
+
+      return {
+        minDist,
+        frame: firstEntryFrame !== -1 ? firstEntryFrame : closestFrame
+      };
+    }
+
+    async function geocodeCityCandidates(query) {
+      const candidates = [];
+      const rawLower = query.trim().toLowerCase();
+      const aliasName = CITY_ALIASES[rawLower] || "";
+      const primaryToken = (aliasName || query.split(",")[0]).trim();
+      const pLower = primaryToken.toLowerCase();
+
+      // 1. Check BOTH offline city databases (major + secondary highway towns) instantaneously
+      for (const [lat, lon, name] of [...CITY_GAZETTEER, ...SECONDARY_TOWNS]) {
+        const nLower = name.toLowerCase();
+        if (nLower === rawLower || nLower === pLower || nLower.includes(pLower) || pLower.includes(nLower)) {
+          candidates.push({ lat, lon, name });
+        }
+      }
+
+      // If we already have an exact offline match that is on the route, return immediately!
+      const exactOfflineOnRoute = candidates.find(
+        c => c.name.toLowerCase() === pLower && findClosestRoutePoint(c.lat, c.lon).minDist <= CUSTOM_CITY_MAX_ROUTE_DIST_KM
+      );
+      if (exactOfflineOnRoute) return [exactOfflineOnRoute];
+
+      // 2. Query Open-Meteo & location-biased Photon in parallel with strict 3.5s timeouts
+      // Bias coordinates rounded to 1 decimal (~11 km) to protect route precision
+      const [omData, photonData] = await Promise.all([
+        fetchJsonWithTimeout(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(primaryToken)}&count=20&language=en&format=json`,
+          3500
+        ),
+        fetchJsonWithTimeout(
+          `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&lat=${routeBounds.centerLat.toFixed(1)}&lon=${routeBounds.centerLon.toFixed(1)}&limit=12`,
+          3500
+        )
+      ]);
+
+      if (omData && Array.isArray(omData.results)) {
+        for (const r of omData.results) {
+          if (typeof r.latitude === "number" && typeof r.longitude === "number") {
+            candidates.push({ lat: r.latitude, lon: r.longitude, name: r.name || primaryToken });
+          }
+        }
+      }
+
+      if (photonData && Array.isArray(photonData.features)) {
+        for (const f of photonData.features) {
+          const coords = f.geometry?.coordinates;
+          const name = f.properties?.name || f.properties?.city || primaryToken;
+          if (Array.isArray(coords) && coords.length >= 2) {
+            candidates.push({ lat: coords[1], lon: coords[0], name });
+          }
+        }
+      }
+
+      // 3. Fallback: Nominatim biased to route bounding box (also with strict 3.5s timeout)
+      const hasCloseMatch = candidates.some(c => findClosestRoutePoint(c.lat, c.lon).minDist <= CUSTOM_CITY_MAX_ROUTE_DIST_KM);
+      if (!hasCloseMatch) {
+        const pad = 0.5;
+        // Round viewbox to 1 decimal (~11 km) to avoid leaking exact route extent
+        const viewbox = `${(routeBounds.minLon - pad).toFixed(1)},${(routeBounds.maxLat + pad).toFixed(1)},${(routeBounds.maxLon + pad).toFixed(1)},${(routeBounds.minLat - pad).toFixed(1)}`;
+        const nomData = await fetchJsonWithTimeout(
+          `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&viewbox=${viewbox}&limit=10`,
+          3500
+        );
+        if (Array.isArray(nomData)) {
+          for (const item of nomData) {
+            const lat = parseFloat(item.lat);
+            const lon = parseFloat(item.lon);
+            const name = (item.name || item.display_name?.split(",")[0] || primaryToken).trim();
+            if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+              candidates.push({ lat, lon, name });
+            }
+          }
+        }
+      }
+
+      return candidates;
+    }
+
+    async function handleAddCustomCity() {
+      if (!track.length) return;
+      const query = customCityInput.value.trim();
+      if (!query) return;
+
+      // Avoid duplicates
+      if (detectedCities.some(c => c.name.toLowerCase() === query.toLowerCase())) {
+        customCityMsg.className = "text-[11px] font-semibold text-amber-700 min-h-[1rem] px-1";
+        customCityMsg.textContent = `"${query}" is already on your map.`;
+        return;
+      }
+
+      addCustomCityBtn.disabled = true;
+      customCityInput.disabled = true;
+      customCityMsg.className = "text-[11px] font-semibold text-rose-700 min-h-[1rem] px-1";
+      customCityMsg.textContent = `Checking if "${query}" is on your route...`;
+
+      try {
+        const candidates = await geocodeCityCandidates(query);
+        if (candidates.length === 0) {
+          customCityMsg.className = "text-[11px] font-semibold text-rose-600 min-h-[1rem] px-1";
+          customCityMsg.textContent = `Could not find "${query}". Try adding the state (e.g., "City, State").`;
+          return;
+        }
+
+        // Pick the candidate closest to the user's actual travelled path
+        let bestMatch = null;
+        for (const cand of candidates) {
+          const res = findClosestRoutePoint(cand.lat, cand.lon);
+          if (!bestMatch || res.minDist < bestMatch.minDist) {
+            bestMatch = { ...cand, ...res };
+          }
+        }
+
+        if (bestMatch.minDist > CUSTOM_CITY_MAX_ROUTE_DIST_KM) {
+          customCityMsg.className = "text-[11px] font-semibold text-rose-600 min-h-[1rem] px-1";
+          customCityMsg.textContent = `✕ "${bestMatch.name}" is not on your route (${Math.round(bestMatch.minDist).toLocaleString()} km from your nearest travelled point).`;
+          return;
+        }
+
+        // Prevent duplicate resolved name
+        if (detectedCities.some(c => c.name.toLowerCase() === bestMatch.name.toLowerCase())) {
+          customCityMsg.className = "text-[11px] font-semibold text-amber-700 min-h-[1rem] px-1";
+          customCityMsg.textContent = `"${bestMatch.name}" is already in your city list.`;
+          return;
+        }
+
+        detectedCities.push({
+          lat: bestMatch.lat,
+          lon: bestMatch.lon,
+          name: bestMatch.name,
+          firstFrame: bestMatch.frame,
+          source: "custom"
+        });
+        detectedCities.sort((a, b) => a.firstFrame - b.firstFrame);
+        updateCityUI();
+        renderFrame(currentFrame);
+
+        customCityInput.value = "";
+        customCityMsg.className = "text-[11px] font-semibold text-emerald-700 min-h-[1rem] px-1";
+        customCityMsg.textContent = `✓ Added "${bestMatch.name}" (${bestMatch.minDist.toFixed(1)} km from your route).`;
+      } finally {
+        addCustomCityBtn.disabled = false;
+        customCityInput.disabled = false;
+        customCityInput.focus();
+      }
+    }
+
+    addCustomCityBtn.addEventListener("click", handleAddCustomCity);
+    customCityInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddCustomCity();
+      }
+    });
+
+    // =========================================================================
+    // SATELLITE TILE LOADER & PRELOADER
+    // =========================================================================
+    function loadTile(z, x, y) {
+      const n = Math.pow(2, z);
+      const wrapX = ((x % n) + n) % n;
+      if (y < 0 || y >= n) return Promise.resolve(null);
+      const key = `${z}/${wrapX}/${y}`;
+      if (tileCache.has(key)) return Promise.resolve(tileCache.get(key));
+      if (pendingTileLoads.has(key)) return pendingTileLoads.get(key);
+
+      const p = new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          img.src = "";
+          pendingTileLoads.delete(key);
+          setCacheTile(key, "failed");
+          resolve("failed");
+        }, TILE_TIMEOUT_MS);
+
+        img.onload = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          pendingTileLoads.delete(key);
+          setCacheTile(key, img);
+          resolve(img);
+        };
+        img.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          pendingTileLoads.delete(key);
+          setCacheTile(key, "failed");
+          resolve("failed");
+        };
+        img.src = TILE_URL.replace("{z}", z).replace("{y}", y).replace("{x}", wrapX);
+      });
+
+      pendingTileLoads.set(key, p);
+      return p;
+    }
+
+    function getVisibleTilesForCamera(cam) {
+      const z = Math.max(4, Math.min(10, Math.round(cam.zoom)));
+      const scale = Math.pow(2, cam.zoom - z);
+      const center = latLonToWorld(cam.lat, cam.lon, z);
+      const viewW = WIDTH / scale;
+      const viewH = HEIGHT / scale;
+
+      const minTx = Math.floor((center.x - viewW / 2) / 256);
+      const maxTx = Math.floor((center.x + viewW / 2) / 256);
+      const minTy = Math.floor((center.y - viewH / 2) / 256);
+      const maxTy = Math.floor((center.y + viewH / 2) / 256);
+
+      const list = [];
+      for (let tx = minTx; tx <= maxTx; tx++) {
+        for (let ty = minTy; ty <= maxTy; ty++) {
+          list.push({ z, x: tx, y: ty });
+        }
+      }
+      return list;
+    }
+
+    async function preloadAllSatelliteTiles() {
+      const unique = new Map();
+      // Sample every 12th frame to collect all needed tiles quickly
+      for (let f = 0; f < TOTAL_FRAMES; f += 12) {
+        const tiles = getVisibleTilesForCamera(cameraStates[f]);
+        for (const t of tiles) {
+          const n = Math.pow(2, t.z);
+          const wx = ((t.x % n) + n) % n;
+          if (t.y >= 0 && t.y < n) unique.set(`${t.z}/${wx}/${t.y}`, { z: t.z, x: wx, y: t.y });
+        }
+      }
+      // Also include final zoom-out frame
+      for (const t of getVisibleTilesForCamera(cameraStates[TOTAL_FRAMES - 1])) {
+        const n = Math.pow(2, t.z);
+        const wx = ((t.x % n) + n) % n;
+        if (t.y >= 0 && t.y < n) unique.set(`${t.z}/${wx}/${t.y}`, { z: t.z, x: wx, y: t.y });
+      }
+
+      const queue = [...unique.values()].filter(t => !tileCache.has(`${t.z}/${t.x}/${t.y}`));
+      if (queue.length === 0) return;
+
+      const totalToLoad = queue.length;
+      let loaded = 0;
+      const concurrency = 10;
+      const workers = Array.from({ length: concurrency }, async () => {
+        while (queue.length > 0 && !cancelRecording) {
+          const t = queue.shift();
+          await loadTile(t.z, t.x, t.y);
+          loaded++;
+          const pct = Math.min(25, Math.round((loaded / totalToLoad) * 25));
+          setProgress(`Preloading satellite tiles (${loaded}/${totalToLoad})...`, pct);
+        }
+      });
+      await Promise.all(workers);
+    }
+
+    // =========================================================================
+    // TEMPLATE SELECTOR UI, THUMBNAILS & KEYBOARD ACCESSIBILITY
+    // =========================================================================
+    function renderTemplateThumbnail(thumbCanvas, tpl) {
+      const tCtx = thumbCanvas.getContext("2d");
+      const w = thumbCanvas.width;
+      const h = thumbCanvas.height;
+      tCtx.clearRect(0, 0, w, h);
+
+      // Background
+      tCtx.fillStyle = tpl.baseFill;
+      tCtx.fillRect(0, 0, w, h);
+
+      // Subtle stylized map grid lines
+      tCtx.strokeStyle = tpl.gridColor;
+      tCtx.lineWidth = 1;
+      for (let gx = 28; gx < w; gx += 32) {
+        tCtx.beginPath(); tCtx.moveTo(gx, 0); tCtx.lineTo(gx, h); tCtx.stroke();
+      }
+      for (let gy = 22; gy < h; gy += 28) {
+        tCtx.beginPath(); tCtx.moveTo(0, gy); tCtx.lineTo(w, gy); tCtx.stroke();
+      }
+
+      // Soft landmass silhouettes for map feel
+      if (tpl.id === "satellite") {
+        const terrainGrad = tCtx.createLinearGradient(0, 0, 0, h);
+        terrainGrad.addColorStop(0, "#1c2821");
+        terrainGrad.addColorStop(0.28, "#293b2e");
+        terrainGrad.addColorStop(0.62, "#243925");
+        terrainGrad.addColorStop(1, "#132018");
+        tCtx.fillStyle = terrainGrad;
+        tCtx.fillRect(0, 0, w, h);
+
+        // Snow-capped mountain hints along top
+        tCtx.fillStyle = "rgba(220, 228, 226, 0.30)";
+        tCtx.beginPath();
+        tCtx.moveTo(0, h * 0.32);
+        tCtx.lineTo(w * 0.14, h * 0.22);
+        tCtx.lineTo(w * 0.26, h * 0.30);
+        tCtx.lineTo(w * 0.44, h * 0.18);
+        tCtx.lineTo(w * 0.62, h * 0.29);
+        tCtx.lineTo(w * 0.78, h * 0.19);
+        tCtx.lineTo(w, h * 0.28);
+        tCtx.lineTo(w, 0);
+        tCtx.lineTo(0, 0);
+        tCtx.closePath();
+        tCtx.fill();
+
+        // Subtle winding river veins
+        tCtx.strokeStyle = "rgba(182, 198, 178, 0.22)";
+        tCtx.lineWidth = 2;
+        tCtx.beginPath();
+        tCtx.moveTo(w * 0.04, h * 0.64);
+        tCtx.bezierCurveTo(w * 0.32, h * 0.56, w * 0.58, h * 0.70, w * 0.96, h * 0.58);
+        tCtx.stroke();
+      } else {
+        tCtx.fillStyle = tpl.id === "minimal"
+          ? "rgba(218, 210, 198, 0.55)"
+          : tpl.id === "journal"
+            ? "rgba(180, 146, 102, 0.28)"
+            : tpl.id === "social"
+              ? "rgba(92, 54, 178, 0.26)"
+              : "rgba(38, 54, 78, 0.45)";
+        tCtx.beginPath();
+        tCtx.ellipse(w * 0.28, h * 0.42, w * 0.24, h * 0.30, -0.3, 0, Math.PI * 2);
+        tCtx.ellipse(w * 0.72, h * 0.55, w * 0.22, h * 0.26, 0.25, 0, Math.PI * 2);
+        tCtx.fill();
+      }
+
+      // Template-specific decorative accent
+      if (tpl.id === "journal") {
+        tCtx.strokeStyle = "rgba(156, 61, 34, 0.45)";
+        tCtx.lineWidth = 1.5;
+        tCtx.setLineDash([5, 4]);
+        tCtx.strokeRect(8, 8, w - 16, h - 16);
+        tCtx.setLineDash([]);
+        // Mini stamp circle
+        tCtx.beginPath();
+        tCtx.arc(w - 30, 30, 16, 0, Math.PI * 2);
+        tCtx.strokeStyle = "rgba(156, 61, 34, 0.5)";
+        tCtx.stroke();
+      } else if (tpl.id === "cinematic") {
+        tCtx.strokeStyle = "rgba(243, 207, 122, 0.45)";
+        tCtx.lineWidth = 2;
+        const b = 10, s = 14;
+        tCtx.beginPath();
+        tCtx.moveTo(b, b + s); tCtx.lineTo(b, b); tCtx.lineTo(b + s, b);
+        tCtx.moveTo(w - b - s, b); tCtx.lineTo(w - b, b); tCtx.lineTo(w - b, b + s);
+        tCtx.moveTo(b, h - b - s); tCtx.lineTo(b, h - b); tCtx.lineTo(b + s, h - b);
+        tCtx.moveTo(w - b - s, h - b); tCtx.lineTo(w - b, h - b); tCtx.lineTo(w - b, h - b - s);
+        tCtx.stroke();
+      } else if (tpl.id === "social") {
+        const barGrad = tCtx.createLinearGradient(0, 0, w, 0);
+        barGrad.addColorStop(0, "#ff4d9e");
+        barGrad.addColorStop(0.5, "#ff9e3d");
+        barGrad.addColorStop(1, "#27e1d9");
+        tCtx.fillStyle = barGrad;
+        tCtx.fillRect(0, 0, w, 6);
+        tCtx.fillRect(0, h - 5, w, 5);
+      } else if (tpl.id === "minimal") {
+        tCtx.strokeStyle = "rgba(60, 53, 48, 0.16)";
+        tCtx.lineWidth = 1.5;
+        tCtx.strokeRect(10, 10, w - 20, h - 20);
+      }
+
+      // Stylized route curve
+      const pts = [
+        [w * 0.16, h * 0.72],
+        [w * 0.36, h * 0.56],
+        [w * 0.52, h * 0.62],
+        [w * 0.72, h * 0.38],
+        [w * 0.84, h * 0.28]
+      ];
+      tCtx.save();
+      tCtx.lineCap = "round";
+      tCtx.lineJoin = "round";
+      tCtx.beginPath();
+      tCtx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) {
+        tCtx.lineTo(pts[i][0], pts[i][1]);
+      }
+      if (tpl.route.glowBlur > 0) {
+        tCtx.shadowColor = tpl.route.glowColor;
+        tCtx.shadowBlur = Math.min(12, tpl.route.glowBlur * 0.5);
+      }
+      tCtx.lineWidth = Math.max(2.5, tpl.route.width * 0.62);
+      if (tpl.route.mode === "monthColors") {
+        // Draw each thumbnail segment in a different month color
+        const thumbMonthColors = [MONTH_COLORS[0], MONTH_COLORS[1], MONTH_COLORS[4], MONTH_COLORS[5]];
+        for (let i = 1; i < pts.length; i++) {
+          tCtx.strokeStyle = thumbMonthColors[(i - 1) % thumbMonthColors.length];
+          tCtx.beginPath();
+          tCtx.moveTo(pts[i - 1][0], pts[i - 1][1]);
+          tCtx.lineTo(pts[i][0], pts[i][1]);
+          tCtx.stroke();
+        }
+      } else {
+        if (tpl.route.mode === "gradient" && tpl.route.gradientStops) {
+          const rg = tCtx.createLinearGradient(pts[0][0], pts[0][1], pts[4][0], pts[4][1]);
+          tpl.route.gradientStops.forEach((c, idx) => {
+            rg.addColorStop(idx / (tpl.route.gradientStops.length - 1), c);
+          });
+          tCtx.strokeStyle = rg;
+        } else {
+          tCtx.strokeStyle = tpl.route.color;
+        }
+        if (tpl.route.dash) tCtx.setLineDash([7, 5]);
+        tCtx.stroke();
+        tCtx.setLineDash([]);
+      }
+      tCtx.restore();
+
+      // City nodes
+      [pts[0], pts[2], pts[4]].forEach((p, idx) => {
+        tCtx.beginPath();
+        tCtx.arc(p[0], p[1], idx === 2 ? 5.5 : 3.5, 0, Math.PI * 2);
+        tCtx.fillStyle = idx === 2 ? tpl.headDot.coreColor : tpl.markerDotColor;
+        tCtx.fill();
+        if (tpl.markerStyle === "minimalRing" || idx === 2) {
+          tCtx.strokeStyle = tpl.markerRingColor;
+          tCtx.lineWidth = 2;
+          tCtx.stroke();
+        }
+      });
+
+      // Mini bottom caption strip showing font personality
+      const stripGrad = tCtx.createLinearGradient(0, h - 54, 0, h);
+      stripGrad.addColorStop(0, "rgba(0,0,0,0)");
+      stripGrad.addColorStop(1, tpl.id === "minimal" ? "rgba(245,241,234,0.92)" : tpl.id === "journal" ? "rgba(233,219,193,0.92)" : "rgba(6,8,16,0.85)");
+      tCtx.fillStyle = stripGrad;
+      tCtx.fillRect(0, h - 54, w, 54);
+
+      tCtx.textAlign = "left";
+      tCtx.textBaseline = "bottom";
+      tCtx.fillStyle = tpl.hud.metricColor;
+      if (tpl.id === "cinematic") {
+        tCtx.font = "700 18px 'Playfair Display', Georgia, serif";
+        tCtx.fillText("Agra → Delhi", 14, h - 18);
+      } else if (tpl.id === "minimal") {
+        tCtx.font = "600 16px Inter, sans-serif";
+        tCtx.fillText("Agra · Delhi", 16, h - 18);
+      } else if (tpl.id === "journal") {
+        tCtx.font = "700 17px Georgia, serif";
+        tCtx.fillText("Travel Notes", 14, h - 19);
+      } else if (tpl.id === "satellite") {
+        tCtx.font = "700 18px 'Playfair Display', Georgia, serif";
+        tCtx.fillText("Satellite Map", 14, h - 22);
+        // Mini 12-month colored bar matching reference video
+        const mW = (w - 28) / 12;
+        for (let m = 0; m < 12; m++) {
+          tCtx.fillStyle = m < 3 ? MONTH_COLORS[m] : "rgba(160,168,164,0.32)";
+          tCtx.fillRect(14 + m * mW, h - 12, mW - 2, 4);
+        }
+      } else {
+        tCtx.font = "900 16px Inter, sans-serif";
+        tCtx.fillText("2026 RECAP", 14, h - 18);
+      }
+
+      // Accent mini distance pill
+      tCtx.textAlign = "left";
+      tCtx.textBaseline = "top";
+      tCtx.fillStyle = tpl.hud.accentColor;
+      tCtx.font = tpl.id === "journal"
+        ? "700 11px 'Courier New', monospace"
+        : "800 11px Inter, sans-serif";
+      tCtx.fillText("1,420 KM", 14, 15);
+    }
+
+    function updateTemplateCardStates() {
+      const activeTpl = getActiveTemplate();
+      if (activeTemplateBadge) activeTemplateBadge.textContent = activeTpl.name;
+      if (!templateGrid) return;
+
+      const cards = templateGrid.querySelectorAll(".template-card");
+      cards.forEach((card) => {
+        const isSelected = card.dataset.templateId === selectedTemplateId;
+        card.classList.toggle("is-selected", isSelected);
+        card.setAttribute("aria-checked", isSelected ? "true" : "false");
+        card.tabIndex = isSelected ? 0 : -1;
+        card.disabled = isRecording;
+        const pill = card.querySelector(".template-card-pill");
+        if (pill) {
+          pill.textContent = isSelected ? "✓ Selected" : "Select Style";
+        }
+      });
+
+      if (templateLockHint) {
+        templateLockHint.classList.toggle("hidden", !isRecording);
+      }
+    }
+
+    function setTemplateLock(locked) {
+      if (!templateGrid) return;
+      const cards = templateGrid.querySelectorAll(".template-card");
+      cards.forEach((card) => {
+        card.disabled = locked;
+      });
+      if (templateLockHint) {
+        templateLockHint.classList.toggle("hidden", !locked);
+      }
+    }
+
+    function selectTemplate(templateId, focusCard = false) {
+      if (isRecording) {
+        setProgress("Stop recording before switching video templates.", 0);
+        return;
+      }
+      const next = VIDEO_TEMPLATES.find(t => t.id === templateId);
+      if (!next) return;
+
+      selectedTemplateId = next.id;
+      updateTemplateCardStates();
+
+      if (focusCard && templateGrid) {
+        const btn = templateGrid.querySelector(`[data-template-id="${next.id}"]`);
+        if (btn) btn.focus();
+      }
+
+      if (track.length && cameraStates.length) {
+        renderFrame(currentFrame);
+        if (!isPlaying) {
+          setProgress(`Style switched to ${next.name} — ready to preview or record.`, 100);
+        }
+      } else {
+        drawIdleScreen(next);
+      }
+    }
+
+    function initTemplateSelector() {
+      if (!templateGrid) return;
+      templateGrid.innerHTML = "";
+
+      VIDEO_TEMPLATES.forEach((tpl, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = tpl.isWide ? "template-card is-wide" : "template-card";
+        card.dataset.templateId = tpl.id;
+        card.setAttribute("role", "radio");
+        card.setAttribute("aria-label", `${tpl.name}: ${tpl.shortDesc}`);
+        card.setAttribute("aria-checked", tpl.id === selectedTemplateId ? "true" : "false");
+        card.tabIndex = tpl.id === selectedTemplateId ? 0 : -1;
+
+        const thumb = document.createElement("canvas");
+        thumb.className = "template-thumb";
+        thumb.width = 320;
+        thumb.height = 200;
+        thumb.setAttribute("aria-hidden", "true");
+        renderTemplateThumbnail(thumb, tpl);
+        card.appendChild(thumb);
+
+        const body = document.createElement("div");
+        body.className = "template-card-body";
+
+        const title = document.createElement("span");
+        title.className = "template-card-title";
+        title.textContent = tpl.name;
+        if (tpl.badge) {
+          const tag = document.createElement("span");
+          tag.className = "template-tag";
+          tag.textContent = tpl.badge;
+          title.appendChild(tag);
+        }
+        body.appendChild(title);
+
+        const desc = document.createElement("span");
+        desc.className = "template-card-desc";
+        desc.textContent = tpl.shortDesc;
+        body.appendChild(desc);
+
+        const footer = document.createElement("div");
+        footer.className = "template-card-footer";
+        const pill = document.createElement("span");
+        pill.className = "template-card-pill";
+        pill.textContent = tpl.id === selectedTemplateId ? "✓ Selected" : "Select Style";
+        footer.appendChild(pill);
+        body.appendChild(footer);
+
+        card.appendChild(body);
+
+        card.addEventListener("click", () => selectTemplate(tpl.id));
+        card.addEventListener("keydown", (e) => {
+          if (isRecording) return;
+          let targetIdx = idx;
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            targetIdx = (idx + 1) % VIDEO_TEMPLATES.length;
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            targetIdx = (idx - 1 + VIDEO_TEMPLATES.length) % VIDEO_TEMPLATES.length;
+          } else if (e.key === "Home") {
+            targetIdx = 0;
+          } else if (e.key === "End") {
+            targetIdx = VIDEO_TEMPLATES.length - 1;
+          } else {
+            return;
+          }
+          e.preventDefault();
+          selectTemplate(VIDEO_TEMPLATES[targetIdx].id, true);
+        });
+
+        templateGrid.appendChild(card);
+      });
+
+      updateTemplateCardStates();
+    }
+
+    // =========================================================================
+    // CANVAS RENDERER (1080x1920 VERTICAL 9:16 — TEMPLATE-DRIVEN PIPELINE)
+    // Shared travel math & camera geometry feed one reusable rendering engine.
+    // =========================================================================
+    function drawMapGraticule(tpl, cam) {
+      // Subtle coordinate grid so the map looks composed even before tiles finish loading
+      const stepDeg = cam.zoom >= 8 ? 0.5 : cam.zoom >= 6.5 ? 1 : 2;
+      const center = latLonToWorld(cam.lat, cam.lon, cam.zoom);
+      ctx.save();
+      ctx.strokeStyle = tpl.gridColor;
+      ctx.lineWidth = 2;
+
+      const startLat = Math.floor((cam.lat - 14) / stepDeg) * stepDeg;
+      const endLat = Math.ceil((cam.lat + 14) / stepDeg) * stepDeg;
+      const startLon = Math.floor((cam.lon - 10) / stepDeg) * stepDeg;
+      const endLon = Math.ceil((cam.lon + 10) / stepDeg) * stepDeg;
+
+      for (let lat = startLat; lat <= endLat; lat += stepDeg) {
+        const y = HEIGHT / 2 + (latLonToWorld(lat, cam.lon, cam.zoom).y - center.y);
+        if (y < -20 || y > HEIGHT + 20) continue;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(WIDTH, y);
+        ctx.stroke();
+      }
+      for (let lon = startLon; lon <= endLon; lon += stepDeg) {
+        const x = WIDTH / 2 + (latLonToWorld(cam.lat, lon, cam.zoom).x - center.x);
+        if (x < -20 || x > WIDTH + 20) continue;
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, HEIGHT);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawMapLayer(tpl, cam) {
+      // 1. Template base fill
+      ctx.fillStyle = tpl.baseFill;
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      // 2. Subtle graticule grid (visible immediately while loading or offline)
+      if (tpl.id === "satellite") {
+        // Rich procedural terrain fallback when satellite tiles are unavailable/loading
+        const fbGrad = ctx.createLinearGradient(0, 0, 0, HEIGHT);
+        fbGrad.addColorStop(0, "#19261d");
+        fbGrad.addColorStop(0.28, "#253b2c");
+        fbGrad.addColorStop(0.62, "#1c3121");
+        fbGrad.addColorStop(1, "#0f1a13");
+        ctx.fillStyle = fbGrad;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        // Deterministic soft contour bands echoing mountain/valley relief
+        ctx.save();
+        for (let b = 0; b < 6; b++) {
+          const cy = 260 + b * 290 + Math.sin(b * 1.4 - cam.lat * 0.15) * 48;
+          ctx.fillStyle = b < 2 ? "rgba(195, 210, 202, 0.05)" : "rgba(64, 108, 68, 0.06)";
+          ctx.beginPath();
+          ctx.ellipse(WIDTH / 2 + Math.cos(b * 2.1 - cam.lon * 0.15) * 140, cy, 560, 140, (b % 2 === 0 ? -0.18 : 0.14), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      drawMapGraticule(tpl, cam);
+
+      // 3. EOX Sentinel-2 satellite map tiles
+      const z = Math.max(4, Math.min(10, Math.round(cam.zoom)));
+      const scale = Math.pow(2, cam.zoom - z);
+      const centerZ = latLonToWorld(cam.lat, cam.lon, z);
+      const viewW = WIDTH / scale;
+      const viewH = HEIGHT / scale;
+
+      const minTx = Math.floor((centerZ.x - viewW / 2) / 256);
+      const maxTx = Math.floor((centerZ.x + viewW / 2) / 256);
+      const minTy = Math.floor((centerZ.y - viewH / 2) / 256);
+      const maxTy = Math.floor((centerZ.y + viewH / 2) / 256);
+      const n = Math.pow(2, z);
+
+      let anyTileDrawn = false;
+      for (let tx = minTx; tx <= maxTx; tx++) {
+        for (let ty = minTy; ty <= maxTy; ty++) {
+          if (ty < 0 || ty >= n) continue;
+          const wrapX = ((tx % n) + n) % n;
+          const key = `${z}/${wrapX}/${ty}`;
+          const tile = tileCache.get(key);
+          const dx = WIDTH / 2 + (tx * 256 - centerZ.x) * scale;
+          const dy = HEIGHT / 2 + (ty * 256 - centerZ.y) * scale;
+          const size = 256 * scale + 0.8;
+
+          if (tile && tile !== "failed") {
+            ctx.drawImage(tile, dx, dy, size, size);
+            anyTileDrawn = true;
+          } else if (!tile) {
+            loadTile(z, wrapX, ty).then(() => {
+              if (!isPlaying && !isRecording) renderFrame(currentFrame);
+            });
+          }
+        }
+      }
+
+      // 4. Template color-grading overlay washes (works reliably in every browser)
+      ctx.save();
+      for (const ov of tpl.mapOverlays) {
+        ctx.globalCompositeOperation = ov.mode || "source-over";
+        ctx.fillStyle = ov.color;
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      }
+      ctx.restore();
+
+      // Re-draw very subtle graticule on top in journal/minimal modes when tiles are loaded
+      if (anyTileDrawn && (tpl.id === "journal" || tpl.id === "minimal")) {
+        drawMapGraticule(tpl, cam);
+      }
+    }
+
+    function drawRouteLayer(tpl, curIdx, project) {
+      if (curIdx < 1) return;
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      const visiblePts = [];
+      for (let i = 0; i <= curIdx; i++) {
+        const pt = project(track[i].lat, track[i].lon);
+        visiblePts.push({ x: pt.x, y: pt.y, month: track[i].month });
+      }
+
+      // Optional casing / shadow backing for strong contrast across every satellite biome
+      if (tpl.route.casingColor && tpl.route.casingWidth > 0) {
+        ctx.strokeStyle = tpl.route.casingColor;
+        ctx.lineWidth = tpl.route.casingWidth;
+        ctx.beginPath();
+        for (let i = 1; i < visiblePts.length; i++) {
+          const p0 = visiblePts[i - 1];
+          const p1 = visiblePts[i];
+          if (
+            (p0.x < -120 && p1.x < -120) || (p0.x > WIDTH + 120 && p1.x > WIDTH + 120) ||
+            (p0.y < -120 && p1.y < -120) || (p0.y > HEIGHT + 120 && p1.y > HEIGHT + 120)
+          ) continue;
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+        ctx.stroke();
+      }
+
+      // Main route stroke
+      ctx.lineWidth = tpl.route.width;
+      if (tpl.route.glowBlur > 0) {
+        ctx.shadowColor = tpl.route.glowColor;
+        ctx.shadowBlur = tpl.route.glowBlur;
+      }
+
+      if (tpl.route.mode === "monthColors") {
+        // Performance: batch consecutive segments of the same month into a single stroke path
+        // (reduces Canvas draw calls from ~750/frame down to <= 12/frame with identical pixels)
+        let activeMonth = -1;
+        let pathOpen = false;
+        for (let i = 1; i < visiblePts.length; i++) {
+          const p0 = visiblePts[i - 1];
+          const p1 = visiblePts[i];
+          if (
+            (p0.x < -120 && p1.x < -120) || (p0.x > WIDTH + 120 && p1.x > WIDTH + 120) ||
+            (p0.y < -120 && p1.y < -120) || (p0.y > HEIGHT + 120 && p1.y > HEIGHT + 120)
+          ) continue;
+          if (p1.month !== activeMonth) {
+            if (pathOpen) ctx.stroke();
+            activeMonth = p1.month;
+            ctx.strokeStyle = MONTH_COLORS[activeMonth];
+            ctx.beginPath();
+            pathOpen = true;
+          }
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+        if (pathOpen) ctx.stroke();
+      } else if (tpl.route.mode === "gradient" && tpl.route.gradientStops) {
+        const first = visiblePts[0];
+        const last = visiblePts[visiblePts.length - 1];
+        const rGrad = ctx.createLinearGradient(
+          first.x, first.y,
+          last.x === first.x ? last.x + 1 : last.x,
+          last.y === first.y ? last.y + 1 : last.y
+        );
+        tpl.route.gradientStops.forEach((col, idx) => {
+          rGrad.addColorStop(idx / (tpl.route.gradientStops.length - 1), col);
+        });
+        ctx.strokeStyle = rGrad;
+        ctx.beginPath();
+        for (let i = 1; i < visiblePts.length; i++) {
+          const p0 = visiblePts[i - 1];
+          const p1 = visiblePts[i];
+          if (
+            (p0.x < -120 && p1.x < -120) || (p0.x > WIDTH + 120 && p1.x > WIDTH + 120) ||
+            (p0.y < -120 && p1.y < -120) || (p0.y > HEIGHT + 120 && p1.y > HEIGHT + 120)
+          ) continue;
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = tpl.route.color;
+        if (tpl.route.dash) ctx.setLineDash(tpl.route.dash);
+        ctx.beginPath();
+        for (let i = 1; i < visiblePts.length; i++) {
+          const p0 = visiblePts[i - 1];
+          const p1 = visiblePts[i];
+          if (
+            (p0.x < -120 && p1.x < -120) || (p0.x > WIDTH + 120 && p1.x > WIDTH + 120) ||
+            (p0.y < -120 && p1.y < -120) || (p0.y > HEIGHT + 120 && p1.y > HEIGHT + 120)
+          ) continue;
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Highlight bright inner core for glowing cinematic & social routes
+      if (tpl.id === "cinematic" || tpl.id === "social") {
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = tpl.id === "cinematic"
+          ? "rgba(255, 248, 220, 0.72)"
+          : "rgba(255, 255, 255, 0.48)";
+        ctx.lineWidth = Math.max(2, tpl.route.width * 0.28);
+        ctx.beginPath();
+        for (let i = 1; i < visiblePts.length; i++) {
+          const p0 = visiblePts[i - 1];
+          const p1 = visiblePts[i];
+          if (
+            (p0.x < -120 && p1.x < -120) || (p0.x > WIDTH + 120 && p1.x > WIDTH + 120) ||
+            (p0.y < -120 && p1.y < -120) || (p0.y > HEIGHT + 120 && p1.y > HEIGHT + 120)
+          ) continue;
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawCityMarkersLayer(tpl, curIdx, isOutro, project, f) {
+      ctx.save();
+      ctx.font = tpl.cityLabelFont;
+      ctx.textBaseline = "middle";
+      const placedBoxes = [];
+
+      // Subtle offset check in satellite mode so nearby active city labels remain legible
+      const activeDotPt = tpl.id === "satellite" && track[curIdx]
+        ? project(track[curIdx].lat, track[curIdx].lon)
+        : null;
+
+      for (const c of detectedCities) {
+        if (!isOutro && c.firstFrame > curIdx + 18) continue;
+        const pos = project(c.lat, c.lon);
+        if (pos.x < 56 || pos.x > WIDTH - 150 || pos.y < 390 || pos.y > HEIGHT - 400) continue;
+
+        const textW = ctx.measureText(c.name).width;
+        let labelOffsetX = 0;
+        if (activeDotPt && Math.hypot(pos.x - activeDotPt.x, pos.y - activeDotPt.y) < 34) {
+          labelOffsetX = 16; // Gently clear the bright golden halo core
+        }
+        const boxPadRight = tpl.markerStyle === "postcardTag" || tpl.markerStyle === "pillBadge" ? 44 : 26;
+        const box = { x1: pos.x - 14, y1: pos.y - 24, x2: pos.x + labelOffsetX + boxPadRight + textW, y2: pos.y + 24 };
+        const overlaps = placedBoxes.some(
+          b => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+        );
+        if (overlaps) continue;
+        placedBoxes.push(box);
+
+        // Smooth arrival fade-in per city
+        const age = Math.max(0, curIdx - (c.firstFrame - 18));
+        const reveal = isOutro ? 1 : Math.min(1, age / 14);
+        ctx.globalAlpha = reveal;
+
+        if (tpl.markerStyle === "postcardTag") {
+          // Vintage postcard label card with sepia border & stamp pin
+          const tagX = pos.x + 14;
+          const tagY = pos.y - 20;
+          const tagW = textW + 24;
+          const tagH = 40;
+          ctx.shadowColor = "rgba(62, 39, 24, 0.25)";
+          ctx.shadowBlur = 8;
+          ctx.fillStyle = "rgba(252, 246, 232, 0.94)";
+          drawRoundedRect(ctx, tagX, tagY, tagW, tagH, 6);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = "rgba(124, 78, 42, 0.72)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Red-brown map tack dot
+          ctx.fillStyle = tpl.markerDotColor;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#faf4e6";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = tpl.cityLabelColor;
+          ctx.fillText(c.name, tagX + 12, pos.y + 1);
+        } else if (tpl.markerStyle === "pillBadge") {
+          // Bold social-reel rounded glass badge with neon accent dot
+          const pillX = pos.x + 14;
+          const pillY = pos.y - 21;
+          const pillW = textW + 30;
+          const pillH = 42;
+          ctx.shadowColor = "rgba(10, 6, 26, 0.55)";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "rgba(24, 15, 52, 0.86)";
+          drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 21);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = "rgba(255, 77, 158, 0.72)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = tpl.markerDotColor;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = tpl.cityLabelColor;
+          ctx.fillText(c.name, pillX + 15, pos.y + 1);
+        } else if (tpl.markerStyle === "minimalRing") {
+          // Clean hollow ring & understated sans-serif label
+          ctx.fillStyle = "#faf8f4";
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = tpl.markerRingColor;
+          ctx.lineWidth = 2.8;
+          ctx.stroke();
+
+          ctx.shadowColor = tpl.cityLabelShadow;
+          ctx.shadowBlur = 6;
+          ctx.fillStyle = tpl.cityLabelColor;
+          ctx.fillText(c.name, pos.x + 16, pos.y);
+          ctx.shadowBlur = 0;
+        } else if (tpl.markerStyle === "satelliteDot") {
+          // Satellite Journey: crisp white dot + clean white sans-serif label with strong shadow
+          // Keep city label legible even when near the golden marker
+          ctx.shadowColor = tpl.cityLabelShadow;
+          ctx.shadowBlur = 9;
+          ctx.fillStyle = tpl.markerDotColor;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = tpl.cityLabelColor;
+          ctx.fillText(c.name, pos.x + 15 + labelOffsetX, pos.y);
+          ctx.shadowBlur = 0;
+        } else {
+          // Cinematic Explorer: luminous amber dot + subtle ring + elegant serif label
+          ctx.shadowColor = tpl.cityLabelShadow;
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = tpl.markerRingColor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 10, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = tpl.markerDotColor;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = tpl.cityLabelColor;
+          ctx.fillText(c.name, pos.x + 18, pos.y);
+          ctx.shadowBlur = 0;
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawActiveDotLayer(tpl, dot, f) {
+      const h = tpl.headDot;
+      ctx.save();
+
+      if (h.style === "pulseRing") {
+        // Energetic pulsing radar ring for Social Reel
+        const pulse = (f % 36) / 36;
+        ctx.strokeStyle = `rgba(39, 225, 217, ${(1 - pulse) * 0.85})`;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, 16 + pulse * 52, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (h.style === "minimalRing") {
+        const pulse = (Math.sin(f * 0.14) + 1) * 0.5;
+        ctx.strokeStyle = `rgba(185, 111, 98, ${0.28 + pulse * 0.25})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, 16 + pulse * 6, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (h.style === "compassPin") {
+        // Subtle diamond compass marker ring for Travel Journal
+        ctx.strokeStyle = "rgba(92, 59, 36, 0.72)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(dot.x, dot.y - 22);
+        ctx.lineTo(dot.x + 22, dot.y);
+        ctx.lineTo(dot.x, dot.y + 22);
+        ctx.lineTo(dot.x - 22, dot.y);
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      const grad = ctx.createRadialGradient(dot.x, dot.y, 2, dot.x, dot.y, h.haloRadius);
+      grad.addColorStop(0, h.coreColor);
+      grad.addColorStop(0.28, h.midColor);
+      grad.addColorStop(0.62, h.outerColor);
+      grad.addColorStop(1, h.fadeColor);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, h.haloRadius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = h.coreColor;
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, h.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (h.style === "minimalRing" || h.style === "compassPin") {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawCompassRose(x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
+      ctx.stroke();
+
+      for (let i = 0; i < 4; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 2);
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.92);
+        ctx.lineTo(r * 0.14, 0);
+        ctx.lineTo(0, -r * 0.12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.font = "700 18px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("N", 0, -r - 6);
+      ctx.restore();
+    }
+
+    function drawPassportStamp(x, y, r, yearStr, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-0.18);
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 9, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "700 16px 'Courier New', monospace";
+      ctx.fillText("TRAVEL LOG", 0, -16);
+      ctx.font = "700 28px Georgia, serif";
+      ctx.fillText(yearStr, 0, 8);
+      ctx.font = "700 13px 'Courier New', monospace";
+      ctx.fillText("VERIFIED", 0, 29);
+      ctx.restore();
+    }
+
+    function drawDecorationsLayer(tpl, f, isOutro, cur) {
+      // Top & bottom atmospheric gradients
+      const topGrad = ctx.createLinearGradient(0, 0, 0, 460);
+      topGrad.addColorStop(0, tpl.vignetteEdge);
+      topGrad.addColorStop(0.62, tpl.vignetteMid);
+      topGrad.addColorStop(1, tpl.vignetteClear);
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, WIDTH, 460);
+
+      const botGrad = ctx.createLinearGradient(0, HEIGHT - 480, 0, HEIGHT);
+      botGrad.addColorStop(0, tpl.vignetteClear);
+      botGrad.addColorStop(0.38, tpl.vignetteMid);
+      botGrad.addColorStop(1, tpl.vignetteEdge);
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, HEIGHT - 480, WIDTH, 480);
+
+      const decos = tpl.decorations || [];
+
+      if (decos.includes("filmGrain")) {
+        ctx.save();
+        const grainSeed = Math.floor(f / 2);
+        for (let i = 0; i < 85; i++) {
+          const gx = seededNoise(grainSeed * 100 + i) * WIDTH;
+          const gy = seededNoise(grainSeed * 100 + i + 500) * HEIGHT;
+          const alpha = 0.03 + seededNoise(grainSeed + i * 7) * 0.05;
+          ctx.fillStyle = `rgba(255, 245, 224, ${alpha.toFixed(3)})`;
+          ctx.fillRect(gx, gy, 2.5, 2.5);
+        }
+        ctx.restore();
+      }
+
+      if (decos.includes("paperGrain")) {
+        ctx.save();
+        for (let i = 0; i < 120; i++) {
+          const px = seededNoise(i * 19 + 1) * WIDTH;
+          const py = seededNoise(i * 37 + 3) * HEIGHT;
+          const size = 2 + seededNoise(i * 11) * 3;
+          ctx.fillStyle = i % 2 === 0 ? "rgba(110, 74, 44, 0.07)" : "rgba(255, 248, 232, 0.14)";
+          ctx.fillRect(px, py, size, size);
+        }
+        ctx.restore();
+      }
+
+      if (decos.includes("cornerBrackets")) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(243, 207, 122, 0.48)";
+        ctx.lineWidth = 3;
+        const m = 42, len = 46;
+        ctx.beginPath();
+        ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+        ctx.moveTo(WIDTH - m - len, m); ctx.lineTo(WIDTH - m, m); ctx.lineTo(WIDTH - m, m + len);
+        ctx.moveTo(m, HEIGHT - m - len); ctx.lineTo(m, HEIGHT - m); ctx.lineTo(m + len, HEIGHT - m);
+        ctx.moveTo(WIDTH - m - len, HEIGHT - m); ctx.lineTo(WIDTH - m, HEIGHT - m); ctx.lineTo(WIDTH - m, HEIGHT - m - len);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (decos.includes("cinemaOutroBars") && isOutro) {
+        const t = Math.min(1, (f - ANIM_FRAMES) / 28);
+        const barH = Math.round(t * 28);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.86)";
+        ctx.fillRect(0, 0, WIDTH, barH);
+        ctx.fillRect(0, HEIGHT - barH, WIDTH, barH);
+      }
+
+      if (decos.includes("minimalBorder")) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(60, 53, 48, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(36, 36, WIDTH - 72, HEIGHT - 72);
+        ctx.restore();
+      }
+
+      if (decos.includes("journalStitchFrame")) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(92, 59, 36, 0.48)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(28, 28, WIDTH - 56, HEIGHT - 56);
+        ctx.strokeStyle = "rgba(156, 61, 34, 0.42)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([12, 10]);
+        ctx.strokeRect(42, 42, WIDTH - 84, HEIGHT - 84);
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      if (decos.includes("compassRose")) {
+        drawCompassRose(128, HEIGHT - 418, 48, "rgba(92, 59, 36, 0.56)");
+      }
+
+      if (decos.includes("passportStamp")) {
+        const stampYear = selectedYearLabel === "All Years"
+          ? String(cur.dt.getFullYear())
+          : selectedYearLabel.slice(0, 4);
+        drawPassportStamp(WIDTH - 134, 412, 58, stampYear, "rgba(156, 61, 34, 0.52)");
+      }
+
+      if (decos.includes("socialAccentBars")) {
+        const barGrad = ctx.createLinearGradient(0, 0, WIDTH, 0);
+        barGrad.addColorStop(0, "#ff4d9e");
+        barGrad.addColorStop(0.5, "#ff9e3d");
+        barGrad.addColorStop(1, "#27e1d9");
+        ctx.fillStyle = barGrad;
+        ctx.fillRect(0, 0, WIDTH, 14);
+        ctx.fillRect(0, HEIGHT - 12, WIDTH, 12);
+      }
+
+      if (decos.includes("subtleBokeh")) {
+        ctx.save();
+        const drift = Math.sin(f * 0.03) * 18;
+        const bokehColors = [
+          "rgba(255, 77, 158, 0.14)",
+          "rgba(39, 225, 217, 0.13)",
+          "rgba(255, 158, 61, 0.11)"
+        ];
+        [[110 + drift, 260, 120], [WIDTH - 90 - drift, 360, 140], [160 - drift, HEIGHT - 340, 110]].forEach(([bx, by, br], idx) => {
+          const g = ctx.createRadialGradient(bx, by, 10, bx, by, br);
+          g.addColorStop(0, bokehColors[idx]);
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+
+    function getActiveLocationAtFrame(curIdx, isOutro) {
+      if (isOutro) return tripSummaryTitle;
+      const p = track[curIdx];
+      let nearest = null;
+      let bestDist = 32; // km
+      for (const c of detectedCities) {
+        const d = haversineKm(p.lat, p.lon, c.lat, c.lon);
+        if (d < bestDist) {
+          bestDist = d;
+          nearest = c.name;
+        }
+      }
+      return nearest || "On the road";
+    }
+
+    function getTransitionAlphaAndOffset(tpl, f, isOutro, activeLocation) {
+      // Intro fade-in (first 18 frames)
+      const introT = Math.min(1, f / 18);
+
+      // Pure deterministic lookback (no mutable state) so scrubbing or template
+      // switching always renders identical pixels for any given frame index.
+      let cityT = 1;
+      if (isOutro) {
+        cityT = Math.min(1, (f - ANIM_FRAMES) / 22);
+      } else {
+        let framesSinceChange = 16;
+        for (let back = 1; back <= 16; back++) {
+          const prevIdx = f - back;
+          if (prevIdx < 0) { framesSinceChange = f; break; }
+          if (getActiveLocationAtFrame(prevIdx, false) !== activeLocation) {
+            framesSinceChange = back - 1;
+            break;
+          }
+        }
+        cityT = Math.min(1, framesSinceChange / 16);
+      }
+
+      if (tpl.transition === "dynamicPop") {
+        const popScale = 0.90 + 0.10 * (1 - Math.pow(1 - cityT, 3));
+        return { alpha: introT, cityAlpha: 0.45 + 0.55 * cityT, offsetY: (1 - cityT) * 20, scale: popScale };
+      }
+      if (tpl.transition === "parchmentFade") {
+        return { alpha: introT, cityAlpha: 0.5 + 0.5 * cityT, offsetY: (1 - cityT) * 10, scale: 1 };
+      }
+      if (tpl.transition === "softDissolve") {
+        return { alpha: introT, cityAlpha: 0.4 + 0.6 * cityT, offsetY: (1 - cityT) * 8, scale: 1 };
+      }
+      // cinematicFade
+      return { alpha: introT, cityAlpha: 0.55 + 0.45 * cityT, offsetY: (1 - cityT) * 12, scale: 1 };
+    }
+
+    function drawHudLayer(tpl, cur, f, isOutro, activeLocation, rangeStr, trans) {
+      const hud = tpl.hud;
+      const hudTitle = selectedYearLabel === "All Years"
+        ? "My Travel Timeline"
+        : `My ${selectedYearLabel} Travel Timeline`;
+      const dayStr = String(cur.dt.getDate()).padStart(2, "0");
+      const topSub = isOutro
+        ? "TOTAL DISTANCE"
+        : `${dayStr} ${MONTH_SHORT[cur.month]} ${cur.dt.getFullYear()}`;
+      const botSub = isOutro ? rangeStr : `${MONTH_FULL[cur.month]} ${cur.dt.getFullYear()}`;
+      const kmStr = `${Math.round(cur.km).toLocaleString()} km`;
+
+      // --- TOP HUD ---
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.globalAlpha = trans.alpha;
+      ctx.shadowColor = hud.textShadow;
+      ctx.shadowBlur = hud.style === "minimal" ? 0 : 14;
+
+      if (hud.style === "social") {
+        // Modern frosted glass pill for distance counter & date badge
+        const cardW = 680;
+        const cardH = 228;
+        const cardX = (WIDTH - cardW) / 2;
+        const cardY = 66;
+        ctx.fillStyle = "rgba(22, 14, 52, 0.78)";
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 36);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 77, 158, 0.55)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Gradient eyebrow pill
+        const eyW = 360;
+        const eyX = (WIDTH - eyW) / 2;
+        const pillGrad = ctx.createLinearGradient(eyX, 0, eyX + eyW, 0);
+        pillGrad.addColorStop(0, "#ff4d9e");
+        pillGrad.addColorStop(1, "#27e1d9");
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = pillGrad;
+        drawRoundedRect(ctx, eyX, cardY - 22, eyW, 42, 21);
+        ctx.fill();
+        ctx.fillStyle = "#120c28";
+        ctx.font = "900 20px Inter, sans-serif";
+        ctx.textBaseline = "middle";
+        ctx.fillText(hudTitle.toUpperCase(), WIDTH / 2, cardY - 1);
+
+        ctx.textBaseline = "alphabetic";
+        ctx.shadowColor = "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = hud.metricColor;
+        ctx.font = hud.metricFont;
+        ctx.fillText(kmStr, WIDTH / 2, 210);
+
+        ctx.fillStyle = hud.subTextColor;
+        ctx.font = hud.metaFont;
+        ctx.fillText(topSub, WIDTH / 2, 266);
+      } else if (hud.style === "journal") {
+        // Classic diary header with thin rule lines
+        ctx.fillStyle = hud.accentColor;
+        ctx.font = "700 22px 'Courier New', monospace";
+        ctx.fillText(hud.eyebrow, WIDTH / 2, 86);
+
+        ctx.fillStyle = hud.titleColor;
+        ctx.font = hud.headingFont;
+        ctx.fillText(hudTitle, WIDTH / 2, 132);
+
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(92, 59, 36, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(220, 152);
+        ctx.lineTo(WIDTH - 220, 152);
+        ctx.stroke();
+
+        ctx.shadowColor = hud.textShadow;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = hud.metricColor;
+        ctx.font = hud.metricFont;
+        ctx.fillText(kmStr, WIDTH / 2, 256);
+
+        ctx.fillStyle = hud.subTextColor;
+        ctx.font = hud.metaFont;
+        ctx.fillText(topSub, WIDTH / 2, 304);
+      } else if (hud.style === "minimal") {
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = hud.accentColor;
+        ctx.font = "600 22px Inter, sans-serif";
+        ctx.fillText(hud.eyebrow, WIDTH / 2, 92);
+
+        ctx.fillStyle = hud.titleColor;
+        ctx.font = hud.headingFont;
+        ctx.fillText(hudTitle, WIDTH / 2, 136);
+
+        ctx.fillStyle = hud.metricColor;
+        ctx.font = hud.metricFont;
+        ctx.fillText(kmStr, WIDTH / 2, 254);
+
+        ctx.fillStyle = hud.subTextColor;
+        ctx.font = hud.metaFont;
+        ctx.fillText(topSub, WIDTH / 2, 304);
+      } else if (hud.style === "satellite") {
+        // Clean documentary satellite HUD matching the reference aesthetic
+        ctx.fillStyle = hud.titleColor;
+        ctx.font = hud.headingFont;
+        ctx.fillText(hudTitle, WIDTH / 2, 132);
+
+        ctx.fillStyle = hud.metricColor;
+        ctx.font = hud.metricFont;
+        ctx.fillText(kmStr, WIDTH / 2, 246);
+
+        ctx.fillStyle = hud.accentColor;
+        ctx.font = "700 34px Inter, -apple-system, sans-serif";
+        ctx.fillText(topSub, WIDTH / 2, 308);
+      } else {
+        // Documentary / Cinematic Explorer
+        ctx.fillStyle = hud.accentColor;
+        ctx.font = "700 21px Inter, sans-serif";
+        ctx.fillText(hud.eyebrow, WIDTH / 2, 82);
+
+        ctx.fillStyle = hud.titleColor;
+        ctx.font = hud.headingFont;
+        ctx.fillText(hudTitle, WIDTH / 2, 132);
+
+        ctx.fillStyle = hud.metricColor;
+        ctx.font = hud.metricFont;
+        ctx.fillText(kmStr, WIDTH / 2, 246);
+
+        // Hairline documentary divider
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(243, 207, 122, 0.50)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(WIDTH / 2 - 110, 268);
+        ctx.lineTo(WIDTH / 2 + 110, 268);
+        ctx.stroke();
+
+        ctx.shadowColor = hud.textShadow;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = hud.accentColor;
+        ctx.font = "700 32px Inter, sans-serif";
+        ctx.fillText(topSub, WIDTH / 2, 314);
+      }
+      ctx.restore();
+
+      // --- BOTTOM HUD (Location Title, Date Range, 12-Month Bar, Attribution) ---
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.globalAlpha = trans.alpha * trans.cityAlpha;
+      ctx.translate(WIDTH / 2, HEIGHT - 265 + trans.offsetY);
+      ctx.scale(trans.scale, trans.scale);
+
+      ctx.shadowColor = hud.textShadow;
+      ctx.shadowBlur = hud.style === "minimal" ? 0 : 14;
+
+      if (hud.style === "social") {
+        // Bold rounded glass caption card behind active city
+        ctx.font = hud.cityTitleFont;
+        const cWidth = Math.min(WIDTH - 120, Math.max(420, ctx.measureText(activeLocation).width + 92));
+        ctx.fillStyle = "rgba(22, 14, 52, 0.80)";
+        drawRoundedRect(ctx, -cWidth / 2, -68, cWidth, 98, 28);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(39, 225, 217, 0.65)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = hud.metricColor;
+        ctx.textBaseline = "middle";
+        ctx.fillText(activeLocation, 0, -19, cWidth - 40);
+        ctx.textBaseline = "alphabetic";
+      } else if (hud.style === "journal") {
+        // Postcard banner strip for active city
+        ctx.font = hud.cityTitleFont;
+        const pWidth = Math.min(WIDTH - 130, Math.max(420, ctx.measureText(activeLocation).width + 86));
+        ctx.fillStyle = "rgba(252, 245, 229, 0.92)";
+        drawRoundedRect(ctx, -pWidth / 2, -64, pWidth, 92, 8);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(124, 78, 42, 0.65)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = hud.metricColor;
+        ctx.textBaseline = "middle";
+        ctx.fillText(activeLocation, 0, -18, pWidth - 40);
+        ctx.textBaseline = "alphabetic";
+      } else {
+        ctx.fillStyle = hud.metricColor;
+        ctx.font = hud.cityTitleFont;
+        ctx.fillText(activeLocation, 0, -10, WIDTH - 140);
+      }
+
+      ctx.restore();
+
+      // Date / Month Subtitle
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.globalAlpha = trans.alpha;
+      ctx.shadowColor = hud.textShadow;
+      ctx.shadowBlur = hud.style === "minimal" ? 0 : 12;
+      ctx.fillStyle = (hud.style === "cinematic" || hud.style === "satellite") ? hud.accentColor : hud.subTextColor;
+      ctx.font = hud.metaFont;
+      ctx.fillText(botSub, WIDTH / 2, HEIGHT - 204);
+
+      // 12-Month Progress Bar (Satellite Journey distinguishes months with recorded travel)
+      const barLeft = 64;
+      const barRight = WIDTH - 64;
+      const barY = HEIGHT - 146;
+      const segW = (barRight - barLeft) / 12;
+
+      ctx.shadowBlur = 0;
+      for (let m = 0; m < 12; m++) {
+        const x0 = barLeft + m * segW;
+        const w = segW - (hud.style === "minimal" ? 8 : 5);
+        const isCurrentMonth = !isOutro && m === cur.month;
+        const hasActivity = activeMonths.size === 0 ? true : activeMonths.has(m);
+
+        if (hud.style === "satellite") {
+          const barH = isCurrentMonth ? hud.barHeight + 3 : hud.barHeight;
+          const barTop = isCurrentMonth ? barY - 2 : barY;
+          if ((isOutro || m <= cur.month) && hasActivity) {
+            ctx.globalAlpha = trans.alpha;
+            ctx.fillStyle = MONTH_COLORS[m];
+          } else if (hasActivity && m > cur.month && !isOutro) {
+            // Subtle preview tint for upcoming months that contain recorded travel
+            ctx.globalAlpha = trans.alpha * 0.30;
+            ctx.fillStyle = MONTH_COLORS[m];
+          } else {
+            ctx.globalAlpha = trans.alpha;
+            ctx.fillStyle = hud.barInactive;
+          }
+          ctx.fillRect(x0, barTop, w, barH);
+          ctx.globalAlpha = trans.alpha;
+        } else {
+          const active = isOutro || m <= cur.month;
+          if (active) {
+            ctx.fillStyle = hud.useMonthColors ? MONTH_COLORS[m] : hud.barActiveColor;
+          } else {
+            ctx.fillStyle = hud.barInactive;
+          }
+          if (hud.style === "social") {
+            drawRoundedRect(ctx, x0, barY, w, hud.barHeight, 6);
+            ctx.fill();
+          } else {
+            ctx.fillRect(x0, barY, w, hud.barHeight);
+          }
+        }
+
+        if (hud.style === "minimal") {
+          ctx.fillStyle = isCurrentMonth ? hud.metricColor : hud.subTextColor;
+        } else if (hud.style === "journal") {
+          ctx.fillStyle = isCurrentMonth ? hud.accentColor : hud.titleColor;
+        } else if (hud.style === "satellite") {
+          ctx.fillStyle = isCurrentMonth
+            ? "#FFFFFF"
+            : hasActivity
+              ? "rgba(232, 238, 234, 0.78)"
+              : "rgba(182, 192, 186, 0.42)";
+        } else {
+          ctx.fillStyle = isCurrentMonth ? "#FFFFFF" : "rgba(225, 228, 235, 0.65)";
+        }
+        ctx.font = isCurrentMonth
+          ? (hud.style === "journal" ? "700 22px 'Courier New', monospace" : "800 22px Inter, sans-serif")
+          : (hud.style === "journal" ? "700 18px 'Courier New', monospace" : "600 19px Inter, sans-serif");
+        ctx.fillText(MONTH_SHORT[m], x0 + w / 2, barY + 38);
+      }
+
+      // Satellite Attribution (mandatory EOX credit + Copernicus notice)
+      ctx.fillStyle = hud.attributionColor;
+      ctx.font = "400 18px Inter, sans-serif";
+      if (hud.style === "satellite") {
+        ctx.fillText(
+          "Sentinel-2 cloudless 2020 by EOX IT Services GmbH (s2maps.eu / cloudless.eox.at), CC BY-NC-SA 4.0",
+          WIDTH / 2,
+          HEIGHT - 56
+        );
+        ctx.fillText(
+          "Contains modified Copernicus Sentinel data 2020",
+          WIDTH / 2,
+          HEIGHT - 30
+        );
+      } else {
+        ctx.fillText(
+          "Sentinel-2 cloudless 2020 by EOX IT Services GmbH (cloudless.eox.at), CC BY-NC-SA 4.0",
+          WIDTH / 2,
+          HEIGHT - 44
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawIdleScreen(tpl = getActiveTemplate()) {
+      const w = WIDTH;
+      const h = HEIGHT;
+      ctx.fillStyle = tpl.idleBg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle map grid in idle state so each template immediately stands out
+      drawMapGraticule(tpl, { lat: 26.5, lon: 80.5, zoom: 6.2 });
+
+      if (tpl.id === "journal") {
+        ctx.save();
+        ctx.strokeStyle = "rgba(92, 59, 36, 0.48)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(42, 42, w - 84, h - 84);
+        ctx.setLineDash([14, 10]);
+        ctx.strokeStyle = "rgba(156, 61, 34, 0.45)";
+        ctx.strokeRect(60, 60, w - 120, h - 120);
+        ctx.setLineDash([]);
+        drawCompassRose(w / 2, h / 2 - 210, 62, "rgba(92, 59, 36, 0.5)");
+        ctx.restore();
+      } else if (tpl.id === "social") {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, "#ff4d9e");
+        g.addColorStop(0.5, "#ff9e3d");
+        g.addColorStop(1, "#27e1d9");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, 16);
+        ctx.fillRect(0, h - 16, w, 16);
+      } else if (tpl.id === "cinematic") {
+        ctx.save();
+        ctx.strokeStyle = "rgba(243, 207, 122, 0.42)";
+        ctx.lineWidth = 4;
+        const m = 56, len = 64;
+        ctx.beginPath();
+        ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+        ctx.moveTo(w - m - len, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + len);
+        ctx.moveTo(m, h - m - len); ctx.lineTo(m, h - m); ctx.lineTo(m + len, h - m);
+        ctx.moveTo(w - m - len, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - len);
+        ctx.stroke();
+        ctx.restore();
+      } else if (tpl.id === "minimal") {
+        ctx.strokeStyle = "rgba(60, 53, 48, 0.16)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(56, 56, w - 112, h - 112);
+      } else if (tpl.id === "satellite") {
+        const tg = ctx.createLinearGradient(0, 0, 0, h);
+        tg.addColorStop(0, "rgba(25, 38, 29, 0.92)");
+        tg.addColorStop(0.32, "rgba(37, 59, 44, 0.85)");
+        tg.addColorStop(0.7, "rgba(28, 49, 33, 0.88)");
+        tg.addColorStop(1, "rgba(12, 20, 14, 0.96)");
+        ctx.fillStyle = tg;
+        ctx.fillRect(0, 0, w, h);
+        drawMapGraticule(tpl, { lat: 26.5, lon: 80.5, zoom: 6.2 });
+        // Mini 12-month bar hint at bottom
+        const barW = (w - 140) / 12;
+        for (let m = 0; m < 12; m++) {
+          ctx.fillStyle = m < 3 ? MONTH_COLORS[m] : "rgba(155, 165, 159, 0.25)";
+          ctx.fillRect(70 + m * barW, h - 120, barW - 6, 10);
+        }
+      }
+
+      // Stylized decorative route preview arc on idle screen
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = tpl.route.color;
+      ctx.lineWidth = tpl.route.width + 2;
+      if (tpl.route.glowBlur > 0) {
+        ctx.shadowColor = tpl.route.glowColor;
+        ctx.shadowBlur = tpl.route.glowBlur;
+      }
+      if (tpl.route.dash) ctx.setLineDash(tpl.route.dash);
+      ctx.beginPath();
+      ctx.moveTo(220, h / 2 + 240);
+      ctx.quadraticCurveTo(440, h / 2 + 120, 580, h / 2 + 210);
+      ctx.quadraticCurveTo(730, h / 2 + 290, 860, h / 2 + 140);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = tpl.hud.accentColor;
+      ctx.font = tpl.id === "journal" ? "700 26px 'Courier New', monospace" : "800 24px Inter, sans-serif";
+      ctx.fillText(tpl.name.toUpperCase(), w / 2, h / 2 - 110);
+
+      ctx.fillStyle = tpl.hud.metricColor;
+      ctx.font = tpl.id === "minimal"
+        ? "600 66px Inter, sans-serif"
+        : tpl.id === "social"
+          ? "900 72px Inter, sans-serif"
+          : "800 70px 'Playfair Display', Georgia, serif";
+      ctx.fillText("RouteBloom", w / 2, h / 2 - 34);
+
+      ctx.fillStyle = tpl.hud.subTextColor;
+      ctx.font = "600 28px Inter, sans-serif";
+      ctx.fillText("Tap 'Choose ZIP or JSON File' or Load Sample", w / 2, h / 2 + 30);
+
+      ctx.fillStyle = tpl.hud.attributionColor;
+      ctx.font = "500 22px Inter, sans-serif";
+      ctx.fillText("by Sonu Nigam Gupta", w / 2, h / 2 + 80);
+      ctx.restore();
+    }
+
+    function renderFrame(frameIdx) {
+      if (!track.length || !cameraStates.length) return;
+      const tpl = getActiveTemplate();
+      const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, frameIdx));
+      const isOutro = f >= ANIM_FRAMES;
+      const curIdx = Math.min(f, ANIM_FRAMES - 1);
+      const cur = track[curIdx];
+      const cam = cameraStates[f];
+
+      // Shared projection helper (independent of visual theme)
+      const centerCam = latLonToWorld(cam.lat, cam.lon, cam.zoom);
+      function project(lat, lon) {
+        const w = latLonToWorld(lat, lon, cam.zoom);
+        return {
+          x: WIDTH / 2 + (w.x - centerCam.x),
+          y: HEIGHT / 2 + (w.y - centerCam.y)
+        };
+      }
+
+      // Shared active location & date range computation
+      const activeLocation = getActiveLocationAtFrame(curIdx, isOutro);
+
+      const firstDt = track[0].dt;
+      const lastDt = track[track.length - 1].dt;
+      const sameYear = firstDt.getFullYear() === lastDt.getFullYear();
+      const rangeStr = sameYear
+        ? `${String(firstDt.getDate()).padStart(2, "0")} ${MONTH_SHORT[firstDt.getMonth()]} – ${String(lastDt.getDate()).padStart(2, "0")} ${MONTH_SHORT[lastDt.getMonth()]} ${lastDt.getFullYear()}`
+        : `${String(firstDt.getDate()).padStart(2, "0")} ${MONTH_SHORT[firstDt.getMonth()]} ${firstDt.getFullYear()} – ${String(lastDt.getDate()).padStart(2, "0")} ${MONTH_SHORT[lastDt.getMonth()]} ${lastDt.getFullYear()}`;
+
+      // Template-driven single-pipeline render steps
+      drawMapLayer(tpl, cam);
+      drawRouteLayer(tpl, curIdx, project);
+      drawCityMarkersLayer(tpl, curIdx, isOutro, project, f);
+      drawActiveDotLayer(tpl, project(cur.lat, cur.lon), f);
+      drawDecorationsLayer(tpl, f, isOutro, cur);
+      const trans = getTransitionAlphaAndOffset(tpl, f, isOutro, activeLocation);
+      drawHudLayer(tpl, cur, f, isOutro, activeLocation, rangeStr, trans);
+
+      timeLabel.textContent = `${(f / FPS).toFixed(1)}s`;
+      frameScrubber.value = f;
+    }
+
+    // =========================================================================
+    // PREVIEW PLAYBACK LOOP
+    // =========================================================================
+    function stopPlayback() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      stopBtn.disabled = true;
+      if (track.length) {
+        previewBtn.disabled = false;
+        recordBtn.disabled = false;
+      }
+    }
+
+    previewBtn.addEventListener("click", async () => {
+      if (!track.length || isRecording) return;
+      previewBtn.disabled = true;
+      stopBtn.disabled = false;
+      isPlaying = true;
+
+      await preloadAllSatelliteTiles();
+      if (!isPlaying) return;
+
+      currentFrame = 0;
+      const startTime = performance.now();
+      setProgress("Playing 28-second preview...", 100);
+
+      function tick(now) {
+        if (!isPlaying) return;
+        const elapsedSec = (now - startTime) / 1000;
+        const f = Math.floor(elapsedSec * FPS);
+        if (f >= TOTAL_FRAMES) {
+          renderFrame(TOTAL_FRAMES - 1);
+          stopPlayback();
+          setProgress("Preview complete! Ready to record & export ZIP.", 100);
+          return;
+        }
+        currentFrame = f;
+        renderFrame(f);
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+    });
+
+    stopBtn.addEventListener("click", () => {
+      if (isRecording) {
+        cancelRecording = true;
+        stopBtn.disabled = true;
+        setProgress("Stopping recording...", 0);
+        return;
+      }
+      stopPlayback();
+      setProgress("Playback stopped.", 0);
+    });
+
+    // =========================================================================
+    // 1080x1920 VIDEO RECORDING & RELIABLE MULTI-METHOD SAVE
+    // =========================================================================
+    function pickRecorderMimeType() {
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E", ext: "mp4" },
+        { mime: "video/mp4", ext: "mp4" },
+        { mime: "video/webm;codecs=vp9", ext: "webm" },
+        { mime: "video/webm;codecs=vp8", ext: "webm" },
+        { mime: "video/webm", ext: "webm" }
+      ];
+      for (const c of candidates) {
+        if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(c.mime)) {
+          return c;
+        }
+      }
+      return { mime: "", ext: "webm" };
+    }
+
+    recordBtn.addEventListener("click", async () => {
+      if (!track.length || isRecording) return;
+      stopPlayback();
+      isRecording = true;
+      cancelRecording = false;
+      setTemplateLock(true);
+      previewBtn.disabled = true;
+      recordBtn.disabled = true;
+      stopBtn.disabled = false;
+      downloadBox.classList.add("hidden");
+
+      let stream = null;
+      let recorder = null;
+      let chunks = [];
+
+      try {
+        setProgress("Preloading satellite imagery for crisp frames...", 5);
+        await preloadAllSatelliteTiles();
+        if (cancelRecording) {
+          setProgress("Recording canceled.", 0);
+          return;
+        }
+
+        const chosen = pickRecorderMimeType();
+        stream = canvas.captureStream(FPS);
+        const options = chosen.mime
+          ? { mimeType: chosen.mime, videoBitsPerSecond: 8_000_000 }
+          : { videoBitsPerSecond: 8_000_000 };
+        recorder = new MediaRecorder(stream, options);
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        const recordingDone = new Promise((resolve) => {
+          recorder.onstop = () => {
+            resolve(new Blob(chunks, { type: chosen.mime || "video/webm" }));
+          };
+        });
+
+        recorder.start(1000);
+        const startTime = performance.now();
+
+        for (let f = 0; f < TOTAL_FRAMES; f++) {
+          if (cancelRecording) break;
+          renderFrame(f);
+          const sec = (f / FPS).toFixed(1);
+          const pct = 25 + Math.round((f / TOTAL_FRAMES) * 65);
+          setProgress(`Recording 1080×1920 (${sec}s / 28.0s)...`, pct);
+
+          const targetTime = startTime + ((f + 1) * 1000) / FPS;
+          const delay = targetTime - performance.now();
+          if (delay > 1) {
+            await new Promise(r => setTimeout(r, delay));
+          } else {
+            await new Promise(r => requestAnimationFrame(r));
+          }
+        }
+
+        if (recorder.state !== "inactive") recorder.stop();
+        const videoBlob = await recordingDone;
+        chunks.length = 0; // Release chunk array RAM immediately after assembling Blob
+
+        if (cancelRecording) {
+          setProgress("Recording canceled.", 0);
+          return;
+        }
+        if (!videoBlob || videoBlob.size === 0) {
+          throw new Error("Recorded video was empty. Please try again in Chrome or Safari.");
+        }
+
+        setProgress("Packaging video inside ZIP file...", 94);
+        const filePrefix = selectedYearLabel === "All Years"
+          ? "all_years"
+          : selectedYearLabel.replace(/[^a-zA-Z0-9_-]/g, "_");
+        const activeTpl = getActiveTemplate();
+        const videoFilename = `${filePrefix}_${activeTpl.id}_travel_timeline.${chosen.ext}`;
+        const zipFilename = `${filePrefix}_${activeTpl.id}_travel_timeline.zip`;
+        let zipBlob = null;
+        if (typeof JSZip !== "undefined") {
+          const zip = new JSZip();
+          zip.file(videoFilename, videoBlob);
+          zipBlob = await zip.generateAsync({ type: "blob", compression: "STORE" });
+        }
+
+        resetExportArtifacts();
+        if (zipBlob) {
+          lastZipUrl = URL.createObjectURL(zipBlob);
+          lastZipBlob = zipBlob;
+          downloadZipBtn.disabled = false;
+        } else {
+          downloadZipBtn.disabled = true;
+        }
+        lastVidUrl = URL.createObjectURL(videoBlob);
+        lastVidBlob = videoBlob;
+        lastVidFilename = videoFilename;
+        lastZipFilename = zipFilename;
+
+        renderedVideo.src = lastVidUrl;
+        renderedVideo.load();
+
+        formatBadge.textContent = `${chosen.ext.toUpperCase()} • ${(videoBlob.size / (1024 * 1024)).toFixed(1)} MB`;
+        if (navigator.share) shareBtn.classList.remove("hidden");
+
+        downloadBox.classList.remove("hidden");
+        setProgress("Done! Use the buttons or video player below to save.", 100);
+      } catch (err) {
+        console.error(err);
+        setProgress(`Export error: ${err.message}`, 0);
+      } finally {
+        if (recorder && recorder.state !== "inactive") {
+          try { recorder.stop(); } catch (_) {}
+        }
+        if (stream) {
+          stream.getTracks().forEach((t) => {
+            try { t.stop(); } catch (_) {}
+          });
+        }
+        chunks = null;
+        isRecording = false;
+        cancelRecording = false;
+        stopBtn.disabled = true;
+        setTemplateLock(false);
+        previewBtn.disabled = !track.length;
+        recordBtn.disabled = !track.length;
+      }
+    });
+
+    async function triggerReliableSave(blob, blobUrl, filename, mimeType) {
+      if (!blob || !blobUrl) return;
+
+      if (typeof window.showSaveFilePicker === "function") {
+        try {
+          const ext = "." + filename.split(".").pop();
+          const handle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{ description: "Travel Timeline File", accept: { [mimeType]: [ext] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(blob);
+          await writable.close();
+          downloadHint.textContent = `✓ Saved ${filename} to your device!`;
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        const a = document.createElement("a");
+        a.style.display = "none";
+        a.href = blobUrl;
+        a.download = filename;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => document.body.removeChild(a), 1500);
+        downloadHint.textContent = `Download triggered for ${filename}. If blocked by preview, tap ⋮ → Download on the video player below.`;
+      } catch (err) {
+        downloadHint.textContent = "Direct download was blocked by this preview window. Use 'Share / Save to Phone' or the video player menu below.";
+      }
+    }
+
+    downloadZipBtn.addEventListener("click", () => {
+      triggerReliableSave(lastZipBlob, lastZipUrl, lastZipFilename, "application/zip");
+    });
+
+    downloadVidBtn.addEventListener("click", () => {
+      const mime = lastVidFilename.endsWith(".mp4") ? "video/mp4" : "video/webm";
+      triggerReliableSave(lastVidBlob, lastVidUrl, lastVidFilename, mime);
+    });
+
+    openTabBtn.addEventListener("click", () => {
+      if (!lastVidUrl) return;
+      const win = window.open(lastVidUrl, "_blank", "noopener");
+      if (!win) {
+        downloadHint.textContent = "Popup was blocked. Long-press the video player below or tap ⋮ → Download to save.";
+      }
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      if (!navigator.share) return;
+      const shareTitle = selectedYearLabel === "All Years"
+        ? "My Travel Timeline"
+        : `My ${selectedYearLabel} Travel Timeline`;
+      try {
+        if (lastVidBlob) {
+          const vidMime = lastVidFilename.endsWith(".mp4") ? "video/mp4" : "video/webm";
+          const vidFile = new File([lastVidBlob], lastVidFilename, { type: vidMime });
+          if (!navigator.canShare || navigator.canShare({ files: [vidFile] })) {
+            await navigator.share({ files: [vidFile], title: shareTitle });
+            return;
+          }
+        }
+        if (lastZipBlob) {
+          const zipFile = new File([lastZipBlob], lastZipFilename, { type: "application/zip" });
+          await navigator.share({ files: [zipFile], title: `${shareTitle} ZIP` });
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") {
+          downloadHint.textContent = "Share not supported here — tap ⋮ → Download on the video player below.";
+        }
+      }
+    });
+
+    // =========================================================================
+    // YEAR SELECTOR & FILE UPLOAD (WITH ZIP MAGIC-BYTE DETECTION)
+    // =========================================================================
+    function populateYearSelector(allPts) {
+      allParsedPoints = allPts;
+      const yearCounts = new Map();
+      for (const p of allPts) {
+        const y = p.dt.getFullYear();
+        yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+      }
+
+      // Sort available years newest first (only include years with at least 2 points)
+      const validYears = [...yearCounts.entries()]
+        .filter(([, count]) => count >= 2)
+        .map(([yr]) => yr)
+        .sort((a, b) => b - a);
+
+      yearSelect.innerHTML = "";
+      for (const yr of validYears) {
+        const opt = document.createElement("option");
+        opt.value = String(yr);
+        opt.textContent = String(yr);
+        yearSelect.appendChild(opt);
+      }
+      const allOpt = document.createElement("option");
+      allOpt.value = "ALL";
+      allOpt.textContent = "All Years";
+      yearSelect.appendChild(allOpt);
+
+      // Default to the most recent year in the user's file (or All Years if single points)
+      yearSelect.value = validYears.length > 0 ? String(validYears[0]) : "ALL";
+      applySelectedYear();
+    }
+
+    function applySelectedYear() {
+      if (!allParsedPoints.length) return;
+      stopPlayback();
+      const val = yearSelect.value;
+      if (val === "ALL") {
+        processPoints(allParsedPoints, "All Years");
+      } else {
+        const yr = parseInt(val, 10);
+        const filtered = allParsedPoints.filter(p => p.dt.getFullYear() === yr);
+        if (filtered.length >= 2) {
+          processPoints(filtered, String(yr));
+        } else {
+          processPoints(allParsedPoints, "All Years");
+        }
+      }
+    }
+
+    yearSelect.addEventListener("change", () => {
+      if (allParsedPoints.length) applySelectedYear();
+    });
+
+    async function handleFile(file) {
+      if (!file) return;
+      if (isRecording) {
+        setProgress("Stop recording before importing a new file.", 0);
+        fileInput.value = "";
+        return;
+      }
+      resetExportArtifacts();
+
+      if (file.size === 0) {
+        resetImportUIState();
+        setProgress("Selected file is empty. Please choose a valid Timeline ZIP or JSON.", 0);
+        fileInput.value = "";
+        return;
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        resetImportUIState();
+        setProgress("File exceeds 150 MB safety limit. Export a smaller year range if needed.", 0);
+        fileInput.value = "";
+        return;
+      }
+
+      setProgress(`Reading ${file.name}...`, 15);
+      try {
+        // Detect ZIP by extension OR PK magic bytes (handles mobile file pickers that strip extensions)
+        const headerBytes = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+        const isZipSignature = headerBytes[0] === 0x50 && headerBytes[1] === 0x4B;
+        const isZip = file.name.toLowerCase().endsWith(".zip") || isZipSignature;
+
+        let jsonText = "";
+        if (isZip) {
+          if (typeof JSZip === "undefined") {
+            throw new Error("ZIP library could not load. Please check internet connection or extract the .json file first.");
+          }
+          const zip = await JSZip.loadAsync(file);
+          const jsonEntry = Object.values(zip.files).find(f => !f.dir && f.name.toLowerCase().endsWith(".json"));
+          if (!jsonEntry) throw new Error("No .json file found inside ZIP.");
+          const uncompressedSize = jsonEntry._data && typeof jsonEntry._data.uncompressedSize === "number"
+            ? jsonEntry._data.uncompressedSize
+            : 0;
+          if (uncompressedSize > MAX_JSON_UNCOMPRESSED_BYTES) {
+            throw new Error("JSON inside ZIP exceeds 250 MB safety limit.");
+          }
+          setProgress(`Extracting ${jsonEntry.name}...`, 40);
+          jsonText = await jsonEntry.async("string");
+          if (jsonText.length > MAX_JSON_UNCOMPRESSED_BYTES) {
+            throw new Error("Extracted JSON exceeds 250 MB safety limit.");
+          }
+        } else {
+          jsonText = await file.text();
+        }
+
+        if (!jsonText.trim()) throw new Error("The timeline JSON file is empty.");
+
+        setProgress("Parsing GPS coordinates across all years...", 70);
+        const data = JSON.parse(jsonText);
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("Invalid Timeline JSON structure (expected a JSON object).");
+        }
+        const allPts = extractPointsFromTimelineJSON(data);
+        if (!allPts.length) throw new Error("No valid GPS coordinates found in this JSON.");
+        if (allPts.length < 2) throw new Error("At least 2 valid GPS points are needed to build a route.");
+
+        populateYearSelector(allPts);
+      } catch (err) {
+        console.error(err);
+        resetImportUIState();
+        setProgress(`Could not read file: ${err.message}`, 0);
+      } finally {
+        // Reset input so user can re-select the same file if needed
+        fileInput.value = "";
+      }
+    }
+
+    browseBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    });
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("border-pink-500", "bg-pink-200/50");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("border-pink-500", "bg-pink-200/50");
+    });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-pink-500", "bg-pink-200/50");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+
+    privacySlider.addEventListener("input", () => {
+      privacyVal.textContent = `${parseFloat(privacySlider.value).toFixed(1)} km`;
+      if (rawPointsCache) processPoints(rawPointsCache, selectedYearLabel);
+    });
+
+    frameScrubber.addEventListener("input", () => {
+      if (isPlaying || isRecording) return;
+      currentFrame = parseInt(frameScrubber.value, 10);
+      renderFrame(currentFrame);
+    });
+
+    // Sample 2026 Trip for instant testing
+    sampleBtn.addEventListener("click", () => {
+      if (isRecording) {
+        setProgress("Stop recording before loading a sample trip.", 0);
+        return;
+      }
+      resetExportArtifacts();
+      const waypoints = [
+        [26.1542, 85.8918, "2026-01-16"],
+        [26.3537, 86.0717, "2026-02-05"],
+        [26.3119, 86.5892, "2026-02-20"],
+        [26.1489, 87.4561, "2026-02-22"],
+        [25.8629, 85.7810, "2026-03-28"],
+        [25.5941, 85.1376, "2026-03-28"],
+        [26.2243, 84.3600, "2026-03-28"],
+        [26.7606, 83.3732, "2026-03-29"],
+        [26.8467, 80.9462, "2026-03-29"],
+        [26.4499, 80.3319, "2026-03-29"],
+        [27.1767, 78.0081, "2026-03-31"],
+        [27.5806, 77.7006, "2026-04-01"],
+        [28.6139, 77.2090, "2026-04-05"],
+        [28.5355, 77.3910, "2026-04-12"],
+        [28.4595, 77.0266, "2026-04-20"],
+        [28.8386, 78.7733, "2026-04-29"],
+        [28.3670, 79.4304, "2026-04-30"],
+        [27.5706, 80.6820, "2026-05-01"],
+        [26.8467, 80.9462, "2026-05-02"],
+        [26.7606, 83.3732, "2026-05-03"],
+        [26.1209, 85.3647, "2026-05-17"],
+        [26.1542, 85.8918, "2026-06-28"],
+        [26.5887, 85.5013, "2026-10-16"],
+        [26.1542, 85.8918, "2026-12-28"]
+      ];
+
+      const samplePts = [];
+      for (let i = 0; i < waypoints.length - 1; i++) {
+        const [lat0, lon0, d0] = waypoints[i];
+        const [lat1, lon1, d1] = waypoints[i + 1];
+        const t0 = new Date(d0).getTime();
+        const t1 = new Date(d1).getTime();
+        const steps = 18;
+        for (let s = 0; s < steps; s++) {
+          const frac = s / steps;
+          samplePts.push({
+            dt: new Date(t0 + (t1 - t0) * frac),
+            lat: lat0 + (lat1 - lat0) * frac,
+            lon: lon0 + (lon1 - lon0) * frac
+          });
+        }
+      }
+      populateYearSelector(samplePts);
+    });
+
+    // Initialize immediately (script is at end of <body>) so cards appear instantly
+    // even if external fonts/CDN requests are slow or offline.
+    initTemplateSelector();
+    drawIdleScreen(getActiveTemplate());
+
+    window.addEventListener("load", () => {
+      // Refresh thumbnails & canvas once external web fonts finish loading
+      if (templateGrid) {
+        templateGrid.querySelectorAll(".template-card").forEach((card) => {
+          const tpl = VIDEO_TEMPLATES.find(t => t.id === card.dataset.templateId);
+          const thumb = card.querySelector("canvas");
+          if (tpl && thumb) renderTemplateThumbnail(thumb, tpl);
+        });
+      }
+      if (track.length && cameraStates.length) {
+        renderFrame(currentFrame);
+      } else {
+        drawIdleScreen(getActiveTemplate());
+      }
+    });
+  </script>
+</body>
+</html>
