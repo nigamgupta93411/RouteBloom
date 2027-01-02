@@ -2787,8 +2787,8 @@
 
     async function preloadAllSatelliteTiles() {
       const unique = new Map();
-      // Sample every 12th frame to collect all needed tiles quickly
-      for (let f = 0; f < TOTAL_FRAMES; f += 12) {
+      // Sample every 30th frame to reduce tile requests on mobile devices
+      for (let f = 0; f < TOTAL_FRAMES; f += 30) {
         const tiles = getVisibleTilesForCamera(cameraStates[f]);
         for (const t of tiles) {
           const n = Math.pow(2, t.z);
@@ -2808,7 +2808,7 @@
 
       const totalToLoad = queue.length;
       let loaded = 0;
-      const concurrency = 10;
+      const concurrency = 4;
       const workers = Array.from({ length: concurrency }, async () => {
         while (queue.length > 0 && !cancelRecording) {
           const t = queue.shift();
@@ -3201,6 +3201,10 @@
       ctx.restore();
     }
 
+    // Coalesce satellite-tile completion redraws. On mobile, many tiles can finish
+    // close together; redraw the 1080x1920 stage at most once per animation frame.
+    let tileRedrawPending = false;
+
     function drawMapLayer(tpl, cam) {
       // 1. Template base fill
       ctx.fillStyle = tpl.baseFill;
@@ -3259,7 +3263,15 @@
             anyTileDrawn = true;
           } else if (!tile) {
             loadTile(z, wrapX, ty).then(() => {
-              if (!isPlaying && !isRecording) renderFrame(currentFrame);
+              if (!isPlaying && !isRecording && !tileRedrawPending) {
+                tileRedrawPending = true;
+                requestAnimationFrame(() => {
+                  tileRedrawPending = false;
+                  if (!isPlaying && !isRecording && track.length && cameraStates.length) {
+                    renderFrame(currentFrame);
+                  }
+                });
+              }
             });
           }
         }
